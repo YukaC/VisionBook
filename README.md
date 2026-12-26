@@ -29,10 +29,13 @@ npm start          # sirve la web y la API en el puerto 8787
 | Variable | Uso | Por defecto |
 | --- | --- | --- |
 | `PORT` | Puerto del servidor | `8787` |
-| `DB_PATH` | Archivo SQLite con cuentas, planes y fotos | `data/visionbook.db` |
+| `DATABASE_URL` | Conexión a Postgres | Postgres embebido en `data/pg` |
 | `COOKIE_INSECURE` | `1` para probar `npm start` en localhost sin HTTPS | sin definir |
 
-El hosting tiene que conservar el archivo de `DB_PATH` entre reinicios. Las plataformas serverless no sirven sin cambiar la base de datos.
+
+### Vercel
+
+Importá el repo y, en **Storage**, conectá una base Postgres (por ejemplo, Neon en São Paulo, cerca de la función). La integración agrega `DATABASE_URL`; después hay que volver a desplegar. Las tablas se crean solas.
 
 `npm run build:demo` genera `dist-demo/index.html`, una demo de un solo archivo y sin servidor que guarda las cuentas en el navegador. Es para mostrar el proyecto, no para usarlo en serio.
 
@@ -41,7 +44,7 @@ El hosting tiene que conservar el archivo de `DB_PATH` entre reinicios. Las plat
 ## Cómo está hecho
 
 - `src/`: React, TypeScript y CSS propio. `src/lib` tiene el modelo de datos, el tablero y la conexión con el servidor; `src/views`, las pantallas.
-- `server/`: API con Hono y SQLite (`node:sqlite`). Contraseñas con scrypt, sesiones en cookie `HttpOnly` y límite de intentos de ingreso.
+- `server/`: API con Hono y Postgres (PGlite en desarrollo). `api/index.ts` la publica como función de Vercel. Contraseñas con scrypt, sesiones en cookie `HttpOnly` y límite de intentos de ingreso.
 
 Limitaciones actuales: no hay recuperación de contraseña ni verificación de mail, y los datos no están cifrados dentro de la base.
 

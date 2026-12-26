@@ -1,10 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../server/app.ts';
-import { openDb } from '../server/db.ts';
+import { openLocal } from '../server/db-local.ts';
 
 const H = { 'content-type': 'application/json', 'x-visionbook': '1' };
+const db = await openLocal();
+beforeEach(() => db.query('TRUNCATE users, attempts CASCADE'));
 const setup = (maxAttempts?: number) => {
-  const app = createApp(openDb(':memory:'), { maxAttempts });
+  const app = createApp(db, { maxAttempts, clientIp: () => '10.0.0.1' });
   const call = (method: string, path: string, body?: unknown, cookie = '') =>
     app.request(path, { method, headers: { ...H, cookie }, body: body === undefined ? undefined : JSON.stringify(body) });
   const register = async (email: string) => {
@@ -40,6 +42,12 @@ describe('acceso', () => {
     const { call } = setup(2);
     const go = async () => (await call('POST', '/api/auth/login', { email: 'x@y.co', password: 'nada' })).status;
     expect([await go(), await go(), await go()]).toEqual([401, 401, 429]);
+  });
+  it('limita las altas por conexión', async () => {
+    const { call } = setup();
+    let last = 0;
+    for (let i = 0; i < 21; i++) last = (await call('POST', '/api/auth/register', { name: 'A', email: `a${i}@b.co`, password: 'semillas27' })).status;
+    expect(last).toBe(429);
   });
   it('rechaza escrituras sin el encabezado propio', async () => {
     const { app } = setup();
