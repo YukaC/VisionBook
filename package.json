@@ -1,7 +1,7 @@
 {
   "name": "visionbook",
   "version": "0.1.0",
-  "description": "Vision board, metas y hábitos del año que entra en un solo lugar. Proyecto universitario de código abierto.",
+  "description": "Vision board, metas y hábitos del año que entra en un solo lugar. Proyecto open source con licencia MIT.",
   "license": "MIT",
   "private": true,
   "type": "module",

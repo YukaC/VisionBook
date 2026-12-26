@@ -33,7 +33,7 @@ export const FEATURES: readonly (readonly [LucideIcon, string, string])[] = [
 
 /** Preguntas frecuentes. */
 export const FAQ: readonly (readonly [string, string])[] = [
-  ['¿Cuánto cuesta?', 'Nada. Es un proyecto universitario de código abierto: no hay planes pagos ni te pedimos una tarjeta.'],
+  ['¿Cuánto cuesta?', 'Nada. Es un proyecto open source con licencia MIT: no hay planes pagos ni te pedimos una tarjeta.'],
   ['¿Por qué necesito una cuenta?', 'Para que tu plan sea solo tuyo y lo puedas seguir desde cualquier dispositivo. Con nombre, mail y contraseña alcanza.'],
   ['¿Tengo que instalar algo?', 'No, se abre en el navegador. Si querés tenerlo a mano, usá la opción «Agregar a pantalla de inicio» de tu celular.'],
   ['¿Quién puede leer lo que escribo?', 'En la app, solo vos: todo está detrás de tu cuenta. Quien administra el servidor podría acceder a la base de datos. Si preferís, instalá tu propia copia.'],

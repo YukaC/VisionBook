@@ -1,6 +1,6 @@
 # VisionBook
 
-Vision board, metas, hábitos y diario de cada año en un solo lugar. Proyecto universitario de código abierto, sin pagos ni publicidad.
+Vision board, metas, hábitos y diario de cada año en un solo lugar. Proyecto open source con licencia MIT, sin pagos ni publicidad.
 
 ## Qué incluye
 
