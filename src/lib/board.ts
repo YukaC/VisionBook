@@ -1,5 +1,6 @@
 import { artUrl } from './art.ts';
 import type { Cell, Tone } from './model.ts';
+import type { PhotoRequest, PhotoResult } from './photo.worker.ts';
 
 export type Format = 'compu' | 'celu' | 'a4';
 type Rect = [x: number, y: number, w: number, h: number];
@@ -90,10 +91,28 @@ export async function renderBoard(cells: Cell[], format: Format, photoUrl: (id: 
   return new Promise<Blob>((ok, fail) => canvas.toBlob((b) => (b ? ok(b) : fail(new Error('No pudimos armar la imagen.'))), 'image/png'));
 }
 
-/** Achica la foto en el navegador antes de guardarla. */
+/** Achica y comprime la foto en el navegador antes de guardarla. */
 export async function shrinkPhoto(file: Blob, max = 1600) {
+  // La demo es un solo HTML: no carga el compresor AVIF.
+  if (import.meta.env.MODE === 'demo' || typeof OffscreenCanvas === 'undefined') return shrinkBasic(file, max);
+  const worker = new Worker(new URL('./photo.worker.ts', import.meta.url), { type: 'module' });
+  const result = await new Promise<PhotoResult>((ok) => {
+    worker.onmessage = (e: MessageEvent<PhotoResult>) => ok(e.data);
+    worker.onerror = () => ok({ error: 'encode' });
+    worker.postMessage({ file, max } satisfies PhotoRequest);
+  });
+  worker.terminate();
+  if ('blob' in result) return result.blob;
+  if (result.error === 'open') throw new Error(CANT_OPEN);
+  return shrinkBasic(file, max);
+}
+
+const CANT_OPEN = 'No pudimos abrir esa imagen. Probá con un JPG o PNG.';
+
+/** Sin compresor propio: JPG con calidad fija. */
+async function shrinkBasic(file: Blob, max: number) {
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => {
-    throw new Error('No pudimos abrir esa imagen. Probá con un JPG o PNG.');
+    throw new Error(CANT_OPEN);
   });
   const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const canvas = document.createElement('canvas');
@@ -102,6 +121,7 @@ export async function shrinkPhoto(file: Blob, max = 1600) {
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
   return new Promise<Blob>((ok, fail) => canvas.toBlob((b) => (b ? ok(b) : fail(new Error('No pudimos preparar la foto.'))), 'image/jpeg', 0.84));
 }

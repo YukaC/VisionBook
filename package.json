@@ -21,6 +21,7 @@
     "@fontsource-variable/figtree": "^6.0.0",
     "@fontsource/yeseva-one": "^6.0.0",
     "@hono/node-server": "^2.2.0",
+    "@jsquash/avif": "^2.1.1",
     "hono": "^5.0.6",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",

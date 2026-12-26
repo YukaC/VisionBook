@@ -31,6 +31,7 @@ function sniff(b: Buffer) {
   if (b[0] === 0xff && b[1] === 0xd8) return 'image/jpeg';
   if (b.subarray(1, 4).toString('latin1') === 'PNG') return 'image/png';
   if (b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP') return 'image/webp';
+  if (['ftypavif', 'ftypavis'].includes(b.subarray(4, 12).toString('latin1'))) return 'image/avif';
   return null;
 }
 
@@ -157,7 +158,7 @@ export function createApp(db: Db, opts: Options = {}) {
     if (!/^[\w-]{8,64}$/.test(id)) return c.json({ error: 'Imagen inválida.' }, 400);
     const body = Buffer.from(await c.req.arrayBuffer());
     const mime = sniff(body);
-    if (!mime) return c.json({ error: 'Usá una foto JPG, PNG o WebP.' }, 415);
+    if (!mime) return c.json({ error: 'Usá una foto JPG, PNG, WebP o AVIF.' }, 415);
     const [{ n }] = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM images WHERE user_id = $1', [c.var.user.id]);
     if (n >= MAX_IMAGES) return c.json({ error: 'Llegaste al máximo de fotos. Quitá alguna para sumar otra.' }, 409);
     await db.query('INSERT INTO images VALUES ($1, $2, $3, $4) ON CONFLICT (user_id, id) DO UPDATE SET mime = excluded.mime, body = excluded.body', [c.var.user.id, id, mime, body]);

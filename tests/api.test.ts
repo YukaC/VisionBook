@@ -74,6 +74,8 @@ describe('datos', () => {
     expect((await put('<script>')).status).toBe(415);
     expect((await put(new Uint8Array([0xff, 0xd8, 0xff, 0]))).status).toBe(201);
     expect((await call('GET', '/api/images/foto-0001', undefined, a)).headers.get('content-type')).toBe('image/jpeg');
+    expect((await put(new TextEncoder().encode('\0\0\0 ftypavif'))).status).toBe(201);
+    expect((await call('GET', '/api/images/foto-0001', undefined, a)).headers.get('content-type')).toBe('image/avif');
     expect((await call('GET', '/api/images/foto-0001', undefined, b)).status).toBe(404);
   });
   it('borra la cuenta y sus datos solo con la contraseña', async () => {

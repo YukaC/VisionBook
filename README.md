@@ -45,9 +45,10 @@ Importá el repo y, en **Storage**, conectá una base Postgres (por ejemplo, Neo
 
 - `src/`: React, TypeScript y CSS propio. `src/lib` tiene el modelo de datos, el tablero y la conexión con el servidor; `src/views`, las pantallas.
 - `server/`: API con Hono y Postgres (PGlite en desarrollo). `api/index.ts` la publica como función de Vercel. Contraseñas con scrypt, sesiones en cookie `HttpOnly` y límite de intentos de ingreso.
+- Fotos: se achican y comprimen en el navegador, sin subir el original. `src/lib/compress.ts` prueba calidades de AVIF sobre una muestra de recortes, mide el parecido con SSIMULACRA 2 y usa la compresión más fuerte que casi no se nota. Si no puede cargar AVIF, usa WebP o JPG.
 
 Limitaciones actuales: no hay recuperación de contraseña ni verificación de mail, y los datos no están cifrados dentro de la base.
 
 ## Licencias
 
-Código e ilustraciones: [MIT](LICENSE). Tipografías Yeseva One y Figtree: SIL OFL 1.1. Íconos Lucide: ISC.
+Código e ilustraciones: [MIT](LICENSE). Tipografías Yeseva One y Figtree: SIL OFL 1.1. Íconos Lucide: ISC. Compresión de fotos: ver [THIRD_PARTY.md](THIRD_PARTY.md).
