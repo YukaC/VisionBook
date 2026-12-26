@@ -27,7 +27,7 @@ function Screen({ view, w, h, scale }: { view: ViewId; w: number; h: number; sca
   );
 }
 
-function Tour() {
+function Tour({ year }: { year: number }) {
   const rail = useRef<HTMLDivElement>(null);
   const [ends, setEnds] = useState([true, false]);
   const measure = () => {
@@ -42,6 +42,8 @@ function Tour() {
   const move = (dir: number) => rail.current!.scrollBy({ left: dir * 300, behavior: 'smooth' });
   return (
     <section className="tour band">
+      {/* El año escrito en el cuaderno, con la base apoyada en un renglón. */}
+      <div className="wrap" aria-hidden="true"><svg className="tour-year"><text y="100%">{year}</text></svg></div>
       <div className="wrap tour-head"><h2>Mirá cómo es por dentro</h2><div><button className="icon-btn" onClick={() => move(-1)} disabled={ends[0]} aria-label="Anterior"><ChevronLeft /></button><button className="icon-btn" onClick={() => move(1)} disabled={ends[1]} aria-label="Siguiente"><ChevronRight /></button></div></div>
       <div className="rail" ref={rail} onScroll={measure} tabIndex={0} role="group" aria-label="Pantallas de la app">
         {TOUR.map(([id, name]) => <figure key={id}><Screen view={id} w={390} h={800} scale={0.7} /><figcaption>{name}</figcaption></figure>)}
@@ -64,14 +66,7 @@ const NameSun = () => (
         : <path key={r} className="straight" transform={`rotate(${r})`} d="M-5.5 -59L0 -98 5.5 -59z" />)}
     </g>
     <circle className="sun-disc" r="60" />
-    <circle className="sun-ring" r="54.5" />
-    <g className="sun-sprout">
-      <path d="M0 -17v-15" />
-      <path className="a" d="M0 -24c-10 1 -15 -5 -15 -13 9 -1 15 4 15 13z" />
-      <path className="b" d="M0 -29c0 -8 5 -13 14 -13 1 8 -5 14 -14 13z" />
-    </g>
-    <text y="7" textAnchor="middle">VisionBook</text>
-    <path className="sun-wave" d="M-21 21q5.25 -6 10.5 0t10.5 0 10.5 0 10.5 0" />
+    <text textAnchor="middle"><tspan x="0" y="-2">Vision</tspan><tspan x="0" y="25">Book</tspan></text>
   </svg>
 );
 
@@ -213,8 +208,6 @@ export function Landing({ user }: { user: User | null }) {
         <header className="top wrap"><a href="#portada" aria-label="VisionBook, inicio"><Logo /></a><a className="btn ghost small" href={user ? '#app' : '#ingresar'}>{user ? 'Abrir mi plan' : 'Ingresar'}</a></header>
         <main>
           <section className="hero wrap">
-            {/* El año gigante queda parado sobre la cinta, entero y sin nada encima. */}
-            <span className="hero-year" aria-hidden="true">{year}</span>
             <div className="hero-copy">
               <h1><Words text={`Plantá tu ${year}`} /> <em>y miralo <span className="hl">crecer</span></em></h1>
               <p>Tu vision board, tus metas y tus hábitos en un mismo lugar, siempre a mano en el celular.</p>
@@ -229,7 +222,7 @@ export function Landing({ user }: { user: User | null }) {
 
           <div className="marquee" aria-hidden="true"><div>{[0, 1].map((k) => <span key={k}>{MARQUEE.map((m) => <b key={m}>{m}</b>)}</span>)}</div></div>
 
-          <Tour />
+          <Tour year={year} />
 
           <section className="wrap can" id="incluye">
             <h2>Lo que vas a tener en marzo</h2>

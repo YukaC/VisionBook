@@ -358,11 +358,6 @@ dialog::backdrop { transition: background-color var(--t-base) ease, backdrop-fil
 .top { animation: fade 600ms ease-out backwards; }
 .hero-copy > :not(h1) { animation: rise 800ms var(--ease-out) backwards; } .hero-copy > p:not(.fine) { animation-delay: 560ms; } .hero-cta { animation-delay: 660ms !important; } .fine { animation-delay: 760ms !important; }
 .hero { position: relative; isolation: isolate; }
-/* S18: el año vuelve a ser un número gigante de fondo, detrás de todo el hero.
-   Solo contorno (sin relleno sólido ni sombra): trazo fino con mezcla al 46%
-   del --fram, que se lee en las tres paletas y deja pasar el papel punteado. */
-.hero-year { position: absolute; z-index: -1; right: 0; top: 50%; margin-top: -.4em; font: 400 clamp(5.5rem, 30vw, 27rem)/.8 'Yeseva One', serif; letter-spacing: -.04em; color: color-mix(in srgb, var(--fram) 7%, transparent); -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fram) 46%, transparent); pointer-events: none; user-select: none; animation: year-in 1600ms var(--ease-out) 200ms backwards; }
-@keyframes year-in { from { opacity: 0; scale: .8; letter-spacing: .15em; } }
 .hero-board .board { animation: board-in 1300ms var(--ease-out) 260ms backwards; }
 @keyframes board-in { from { opacity: 0; transform: perspective(1400px) rotateX(22deg) rotateY(-26deg) translateZ(-120px); } }
 .hero-phone .screen { animation: phone-in 1100ms var(--ease-out) 520ms backwards, float 7s ease-in-out 1.7s infinite; }
@@ -395,7 +390,7 @@ details[open]::details-content { block-size: auto; }
   .hero-board { animation: board-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
   @keyframes board-out { to { translate: 0 -140px; rotate: -6deg; scale: 1.1; } }
   .hero-phone { animation: phone-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-  @keyframes phone-out { to { translate: 0 -260px; rotate: 4deg; } }
+  @keyframes phone-out { to { translate: 0 var(--sube, -110px); rotate: 4deg; } }
   .hero-board, .hero-phone { will-change: transform; }
 
   .landing section:not(.last) h2:not(.screen *) { animation: title-in linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; }
@@ -784,7 +779,7 @@ button.piece[data-target]::after { box-shadow: inset 0 0 0 4px var(--sobre), ins
 
 /* S10/S18: el año va detrás del titular, del tablero y del teléfono (S18 lo
    devolvió a su lugar de fondo, con contorno limpio y más presencia). */
-.hero-year, .hero-board, .hero-phone { position: absolute; }
+.hero-board, .hero-phone { position: absolute; }
 @media (min-width: 960px) {
   .hero-art { height: 640px; }
   .hero-board { top: 0; }
@@ -1031,17 +1026,18 @@ button, summary, .btn, .icon-btn, .avatar, .dock, .dock a, .appbar, .fab, .nav-p
 
 /* T10b: pomodoro activo legible + año de fondo más presente, asomando bajo el hero */
 .focus .segmented [aria-pressed='true'] { background: var(--tinta); color: var(--fondo); }
-/* El año se para sobre la cinta: ocupa el aire que queda bajo el tablero y el
-   teléfono, siempre entero y quieto, sin meterse detrás de la cinta al bajar. */
-.hero { padding-bottom: calc(clamp(5.5rem, 40vw, 12rem) * .42); }
-.hero-year {
-  top: auto; right: 0; bottom: -.5rem; margin-top: 0;
-  font-size: clamp(5.5rem, 40vw, 12rem);
-  color: color-mix(in srgb, var(--fram) 16%, transparent);
-  -webkit-text-stroke: 2px color-mix(in srgb, var(--fram) 78%, transparent);
+/* El año va en el cuaderno: el alto es un múltiplo del renglón y la base del
+   número cae justo sobre una línea. El relleno es opaco: el rayado pasa por detrás. */
+.tour { padding-top: calc(var(--renglon) * 2); }
+.tour-year { display: block; width: 100%; height: calc(var(--renglon) * 4); margin-bottom: calc(var(--renglon) * 2); overflow: visible; }
+.tour-year text { font: 400 clamp(8rem, 41vw, 11rem)/1 'Yeseva One', serif; letter-spacing: -.04em; paint-order: stroke; stroke-linejoin: round;
+  fill: color-mix(in srgb, var(--fram) 26%, var(--banda)); stroke: var(--fram); stroke-width: 4px; }
+/* En una columna el teléfono sube menos, para no dejar un hueco antes de la cinta. */
+@media (max-width: 959px) { .hero { padding-bottom: 2.5rem; } .hero-art { height: 490px; } .hero-phone { bottom: 40px; } }
+@media (min-width: 960px) {
+  .hero-phone { --sube: -260px; }
+  .tour-year { height: calc(var(--renglon) * 6); } .tour-year text { font-size: 17rem; }
 }
-@media (max-width: 959px) { .hero-year { left: 0; text-align: center; } }
-@media (min-width: 960px) { .hero { padding-bottom: 9rem; } .hero-year { font-size: clamp(12rem, 17vw, 15.5rem); } }
 
 /* Barra fija anclada al borde inferior: esquinas redondeadas solo arriba,
    sin borde inferior, sale desde fuera de la pantalla (bottom sheet docked). */
@@ -1076,11 +1072,7 @@ button, summary, .btn, .icon-btn, .avatar, .dock, .dock a, .appbar, .fab, .nav-p
 .sun-rays .straight { fill: var(--manteca); stroke: var(--trazo); stroke-width: 1.4; stroke-linejoin: round; }
 .sun-rays .wavy { fill: none; stroke: var(--manteca); stroke-width: 4; stroke-linecap: round; }
 .sun-disc { fill: var(--manteca); stroke: var(--trazo); stroke-width: 1.8; }
-.sun-ring { fill: none; stroke: var(--sobre-manteca); stroke-width: .8; stroke-dasharray: .1 3.4; stroke-linecap: round; opacity: .6; }
-.name-sun text { font: 400 18px 'Yeseva One', serif; letter-spacing: -.02em; fill: var(--sobre-manteca); }
-.sun-sprout path { fill: none; stroke: var(--sobre-manteca); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sun-sprout .a { fill: var(--coral); } .sun-sprout .b { fill: var(--hoja-clara); }
-.sun-wave { fill: none; stroke: #a93459; stroke-width: 1.8; stroke-linecap: round; }
+.name-sun text { font: 400 31px 'Yeseva One', serif; letter-spacing: -.02em; fill: var(--sobre-manteca); }
 .dusk-hills { position: relative; z-index: 2; display: block; width: 100%; height: clamp(110px, 14vw, 180px); margin-top: calc(clamp(110px, 14vw, 180px) * -.55); }
 .dusk-hills path { stroke: var(--trazo); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .dusk-hills .h1 { fill: var(--coral); } .dusk-hills .h2 { fill: var(--fram); } .dusk-hills .h3 { fill: var(--trazo); stroke: none; }
