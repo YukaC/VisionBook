@@ -54,62 +54,112 @@ const Fold = ({ title, children }: { title: string; children: ReactNode }) => (
   <details><summary><span>{title}</span><Plus className="plus" /></summary><p>{children}</p></details>
 );
 
-/* Sol de Mayo: 32 rayos que alternan rectos y flamígeros, y un rostro sereno. */
+/* Sol del pie: 32 rayos que alternan rectos y flamígeros, con el nombre dentro del disco. */
 const SUN_RAYS = Array.from({ length: 32 }, (_, i) => i * 11.25);
-const MaySun = () => (
-  <svg className="may-sun" viewBox="-100 -100 200 200" aria-hidden="true">
-    <g className="may-rays">
+const NameSun = () => (
+  <svg className="name-sun" viewBox="-100 -100 200 200" role="img" aria-label="VisionBook">
+    <g className="sun-rays">
       {SUN_RAYS.map((r, i) => i % 2
-        ? <path key={r} className="wavy" transform={`rotate(${r})`} d="M0 -50q5 -6 0 -12t0 -12 0 -12 0 -10" />
-        : <path key={r} className="straight" transform={`rotate(${r})`} d="M-5.5 -48L0 -96 5.5 -48z" />)}
+        ? <path key={r} className="wavy" transform={`rotate(${r})`} d="M0 -62q4 -4 0 -8t0 -8 0 -8 0 -6" />
+        : <path key={r} className="straight" transform={`rotate(${r})`} d="M-5.5 -59L0 -98 5.5 -59z" />)}
     </g>
-    <circle className="may-disc" r="48" />
-    <g className="may-face">
-      <path d="M-27 -14q9 -8 19 -2M8 -16q10 -6 19 2" />
-      <path className="eye" d="M-25 -4q8 -6 16 0q-8 5 -16 0zM9 -4q8 -6 16 0q-8 5 -16 0z" />
-      <circle className="pupil" cx="-17" cy="-4" r="2.6" /><circle className="pupil" cx="17" cy="-4" r="2.6" />
-      <path d="M0 -10q-3 12 -5 16q3 3 8 1" />
-      <path d="M-13 19q13 9 26 0" />
-      <circle className="cheek" cx="-26" cy="10" r="5" /><circle className="cheek" cx="26" cy="10" r="5" />
+    <circle className="sun-disc" r="60" />
+    <circle className="sun-ring" r="54.5" />
+    <g className="sun-sprout">
+      <path d="M0 -17v-15" />
+      <path className="a" d="M0 -24c-10 1 -15 -5 -15 -13 9 -1 15 4 15 13z" />
+      <path className="b" d="M0 -29c0 -8 5 -13 14 -13 1 8 -5 14 -14 13z" />
     </g>
+    <text y="7" textAnchor="middle">VisionBook</text>
+    <path className="sun-wave" d="M-21 21q5.25 -6 10.5 0t10.5 0 10.5 0 10.5 0" />
   </svg>
 );
 
-type Bloom = 'daisy' | 'tulip' | 'bud' | 'bush';
-/* Plantas del cantero: margarita, tulipán, pimpollo y mata. */
-const Sprout = ({ kind, x, h, tone, delay }: { kind: Bloom; x: string; h: number; tone: string; delay: number }) => (
-  <svg className={`dusk-flower ${kind} ${tone}`} style={{ left: x, height: h, animationDelay: `${delay}ms` } as CSSProperties} viewBox="0 0 40 100" aria-hidden="true">
-    {kind === 'bush' ? (
-      <path className="leaf" d="M2 100c-4-16 6-26 14-24-2-14 14-20 20-8 10-4 16 10 6 18 8 4 4 14-2 14z" />
-    ) : (<>
-      <path className="stem" d="M20 100C18 80 23 62 20 34" />
-      <path className="leaf" d="M20 72c-11 0-16-8-15-15 9 0 15 6 15 15z" />
-      <path className="leaf" d="M20 58c0-9 6-14 15-14 1 8-5 14-15 14z" />
-      {kind === 'daisy' && <g className="bloom" transform="translate(20 24)">
-        {[0, 60, 120, 180, 240, 300].map((r) => <ellipse key={r} rx="6" ry="10" cy="-9" transform={`rotate(${r})`} />)}
-        <circle className="core" r="5.5" />
-      </g>}
-      {kind === 'tulip' && <path className="petal" d="M9 38c-2-14 2-24 4-26l7 8 7-8c2 2 6 12 4 26z" />}
-      {kind === 'bud' && <ellipse className="petal" cx="20" cy="28" rx="7" ry="10" />}
-    </>)}
+type Kind = 'daisy' | 'tulip' | 'cosmos' | 'spike' | 'bell' | 'fern' | 'bush';
+const turn = (n: number, from = 0) => Array.from({ length: n }, (_, i) => from + (i * 360) / n);
+/** Dibujo de cada especie en un lienzo de 60×120, con la base del tallo en (30, 120). */
+const SPECIES: Record<Exclude<Kind, 'bush'>, ReactNode> = {
+  daisy: <>
+    <path className="stem" d="M30 120C27 96 34 70 30 30" />
+    <path className="leaf" d="M30 98C16 98 8 88 7 76c13 0 22 8 23 22z" /><path className="rib" d="M28 95Q19 90 12 80" />
+    <path className="leaf alt" d="M31 82c1-13 10-20 22-20 0 12-9 20-22 20z" /><path className="rib" d="M33 80Q42 76 48 66" />
+    <g transform="translate(30 26)">
+      {turn(8, 22.5).map((r) => <ellipse key={r} className="petal back" rx="5" ry="11" cy="-12" transform={`rotate(${r})`} />)}
+      {turn(8).map((r) => <ellipse key={r} className="petal" rx="5" ry="10" cy="-11" transform={`rotate(${r})`} />)}
+      <circle className="core" r="7" />{turn(6).map((r) => <circle key={r} className="seed" r="1" cy="-3.8" transform={`rotate(${r})`} />)}
+    </g>
+  </>,
+  tulip: <>
+    <path className="stem" d="M30 120C32 96 28 72 30 42" />
+    <path className="leaf alt" d="M31 120C40 104 50 84 49 62 36 74 29 96 29 120z" />
+    <path className="leaf" d="M30 120C24 108 11 98 9 76c13 8 22 24 23 44z" /><path className="rib" d="M29 114Q22 98 14 86" />
+    <path className="petal back" d="M16 24C18 15 22 9 25 6l5 8 5-8c3 3 7 9 9 18z" />
+    <path className="petal" d="M30 46C15 47 10 32 14 11c9 6 15 17 16 35zM30 46c15 1 20-14 16-35-9 6-15 17-16 35z" />
+    <path className="petal" d="M30 47C19 41 20 23 30 12c10 11 11 29 0 35z" />
+  </>,
+  cosmos: <>
+    <path className="stem" d="M30 120C36 98 25 74 30 32M31 88Q42 82 45 64" />
+    <path className="frond" d="M30 104Q18 100 12 88M23 99l-9 1M18 95l1-10M31 78Q22 72 18 60M25 73l-9-1M22 68l3-8" />
+    <path className="petal" d="M45 66c-6-1-7-9-3-14 2 2 5 2 7 0 3 6 2 13-4 14z" />
+    <g transform="translate(30 27)">
+      {turn(6).map((r) => <path key={r} className="petal" d="M0 0C-11-7-11-20-6-23q3 3 6 0 3 3 6 0C11-20 11-7 0 0z" transform={`rotate(${r})`} />)}
+      {turn(6).map((r) => <path key={r} className="vein" d="M0-9v-7" transform={`rotate(${r})`} />)}
+      <circle className="core" r="5" />
+    </g>
+  </>,
+  spike: <>
+    <path className="stem" d="M30 120C33 92 28 60 30 12M30 104Q19 92 17 74M31 98Q41 88 44 72" />
+    <path className="leaf" d="M17 76q-6-8-2-16 7 8 2 16z" /><path className="leaf alt" d="M44 74q-4-9 2-16 5 9-2 16z" />
+    {Array.from({ length: 7 }, (_, i) => { const y = 64 - i * 8; const k = 1 - i * 0.08; return <g key={y} transform={`translate(30 ${y}) scale(${k})`}><ellipse className="petal back" rx="4.5" ry="6.5" transform="translate(-6 0) rotate(-38)" /><ellipse className="petal back" rx="4.5" ry="6.5" transform="translate(6 0) rotate(38)" /><ellipse className="petal" rx="4.4" ry="6" cy="-1" /></g>; })}
+    <ellipse className="petal" cx="30" cy="8" rx="3" ry="5" />
+  </>,
+  bell: <>
+    <path className="stem" d="M28 120C26 88 26 52 34 34S52 22 50 34M27 78Q16 70 14 56M28 60Q36 50 42 58" />
+    <path className="leaf" d="M28 104C15 102 8 92 8 82c12 1 20 9 20 22z" /><path className="leaf alt" d="M27 94c3-10 11-15 21-14-1 10-10 15-21 14z" />
+    {[[50, 34, 1], [14, 57, 0.82], [42, 58, 0.72]].map(([x, y, k]) => <g key={x} transform={`translate(${x} ${y}) scale(${k})`}><path className="petal" d="M0 0C-8 1-8 11-11 18q4 3 7 0 4 4 8 0 3 3 7 0C8 11 8 1 0 0z" /><circle className="seed" cy="20" r="1.8" /></g>)}
+  </>,
+  fern: <>
+    {[[-1, 1], [1, 0.86]].map(([d, k]) => <g key={d} transform={`translate(30 120) scale(${d * k} ${k})`}>
+      <path className="stem" d="M0 0C-1-44 5-80 24-96" />
+      {[[0, -18, 17], [0, -32, 17], [1.5, -46, 15], [4.5, -60, 13], [9.5, -74, 10], [16, -86, 7]].map(([x, y, w]) => <g key={y} transform={`translate(${x} ${y})`}><path className="leaf" d={`M0 0q${-w * 0.7} 1 ${-w} ${-w * 0.65} ${w * 0.8} ${-w * 0.2} ${w} ${w * 0.65}z`} /><path className="leaf alt" d={`M0 0q${w * 0.7} 2 ${w} ${-w * 0.35} ${-w * 0.7} ${-w * 0.45} ${-w} ${w * 0.35}z`} /></g>)}
+    </g>)}
+  </>,
+};
+
+/** Una planta del cantero; `h` es su alto base en px y `delay` desfasa el vaivén. */
+const Sprout = ({ kind, x, h, tone, wide, delay }: { kind: Kind; x: number; h: number; tone: string; wide?: boolean; delay: number }) => (
+  <svg className={`sprout ${kind} ${tone}${wide ? ' wide' : ''}`} style={{ left: `${x}%`, '--h': `${h}px`, animationDelay: `${delay}ms` } as CSSProperties} viewBox={kind === 'bush' ? '0 0 130 70' : '0 0 60 120'}>
+    {kind === 'bush' ? <>
+      <path className="leaf" d="M6 70C-4 56 6 42 19 44 16 26 36 16 48 26 56 8 82 8 88 26c14-8 30 4 26 20 14 0 18 14 10 24z" />
+      <path className="tuftlet" d="M22 58q6-9 13-1M44 44q7-10 15-1M70 36q7-9 14 0M60 60q7-9 14 0M90 54q7-9 14-1" />
+      {[[34, 40], [62, 26], [80, 50], [104, 40], [48, 58]].map(([cx, cy]) => <circle key={cx} className="petal" cx={cx} cy={cy} r="4" />)}
+    </> : SPECIES[kind]}
   </svg>
 );
 
-const BED: [Bloom, string, number, string][] = [
-  ['bush', '0%', 44, 'x'], ['daisy', '3%', 62, 'coral'], ['tulip', '8%', 80, 'sol'], ['bud', '12%', 46, 'sobre'],
-  ['daisy', '16%', 92, 'sol'], ['bush', '20%', 38, 'x'], ['tulip', '24%', 58, 'coral'], ['daisy', '29%', 70, 'sobre'],
-  ['bud', '33%', 40, 'coral'],
-  ['bud', '64%', 44, 'sol'], ['daisy', '68%', 74, 'coral'], ['tulip', '72%', 60, 'sobre'], ['bush', '76%', 40, 'x'],
-  ['daisy', '80%', 96, 'sol'], ['tulip', '85%', 70, 'coral'], ['bud', '89%', 48, 'sobre'], ['daisy', '93%', 64, 'sol'], ['bush', '96%', 46, 'x'],
+/* Especie, posición (%), alto, color y si aparece solo en pantallas anchas.
+   Alto en los bordes y bajo en el centro, para enmarcar el sol. */
+const BED: [Kind, number, number, string, boolean?][] = [
+  ['fern', 1, 74, ''], ['bush', 5, 40, 'coral'], ['spike', 25, 84, 'fram', true], ['fern', 21, 60, ''], ['bush', 30, 32, 'sol', true],
+  ['fern', 69, 50, '', true], ['bush', 74, 34, 'sobre'], ['fern', 85, 66, ''], ['bush', 95, 42, 'sol'], ['fern', 99, 78, '', true],
+  ['tulip', 3, 88, 'sol'], ['spike', 8, 104, 'sobre', true], ['daisy', 11, 100, 'sobre'], ['bell', 15, 70, 'coral', true], ['cosmos', 19, 82, 'coral'],
+  ['tulip', 23, 62, 'sobre', true], ['daisy', 27.5, 66, 'sol'], ['bell', 34, 50, 'sobre'], ['cosmos', 38, 44, 'sol', true],
+  ['daisy', 63, 46, 'coral', true], ['tulip', 67, 54, 'coral'], ['cosmos', 72, 68, 'sobre', true], ['spike', 77, 86, 'coral'], ['daisy', 81, 78, 'sol', true],
+  ['tulip', 84.5, 74, 'sobre', true], ['cosmos', 88.5, 102, 'sol'], ['bell', 92, 76, 'sobre', true], ['daisy', 97, 86, 'coral'],
 ];
 
-/* Pie de la portada: Sol de Mayo sobre colinas, un cantero tupido y el nombre. */
+/** Franja de pasto: matas curvas de distinto largo que se repiten a lo ancho. */
+const Grass = ({ id, w, d }: { id: string; w: number; d: string }) => (
+  <svg className={`grass ${id}`}><defs><pattern id={`pasto-${id}`} width={w} height="34" patternUnits="userSpaceOnUse"><path d={d} /></pattern></defs><rect width="100%" height="34" fill={`url(#pasto-${id})`} /></svg>
+);
+
+/* Pie de la portada: el sol con el nombre sobre las colinas y un cantero tupido. */
 function Dusk() {
   return (
     <footer className="dusk">
       <div className="dusk-sky">
         <svg className="dusk-birds" viewBox="0 0 120 40" aria-hidden="true"><path d="M10 22q7-8 14 0q7-8 14 0M70 10q5-6 10 0q5-6 10 0M96 28q4-5 8 0q4-5 8 0" /></svg>
-        <MaySun />
+        <NameSun />
       </div>
       <svg className="dusk-hills" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
         <path className="h1" d="M0 70C150 30 300 40 450 70S760 110 900 70 1100 30 1200 55V200H0z" />
@@ -117,9 +167,11 @@ function Dusk() {
         <path className="h3" d="M0 165C220 140 420 168 640 160S1000 140 1200 158V200H0z" />
       </svg>
       <div className="dusk-ground">
-        <div className="dusk-grass" aria-hidden="true" />
-        <div className="dusk-bed" aria-hidden="true">{BED.map(([k, x, h, t], i) => <Sprout key={x} kind={k} x={x} h={h} tone={t} delay={i * -600} />)}</div>
-        <p className="dusk-name">VisionBook</p>
+        <div className="dusk-bed" aria-hidden="true">
+          <Grass id="lejos" w={92} d="M0 34V26Q3 14 1 6 8 15 8 28 10 16 17 10 14 20 15 29 19 12 28 3 23 17 24 29 28 20 36 16 31 23 32 30 35 13 33 5 41 14 41 28 45 16 54 11 49 20 50 29 53 15 62 6 58 18 59 29 64 20 71 17 67 24 68 30 71 14 69 7 77 16 77 28 81 18 89 13 85 21 86 29 90 27 92 26V34z" />
+          {BED.map(([kind, x, h, tone, wide], i) => <Sprout key={`${kind}${x}`} {...{ kind, x, h, tone, wide }} delay={i * -700} />)}
+          <Grass id="cerca" w={74} d="M0 34V30Q4 22 3 15 9 22 9 31 13 22 20 18 16 26 17 32 21 19 29 13 25 24 26 32 31 25 38 23 34 28 35 32 38 21 36 14 43 22 43 31 48 23 56 20 51 27 52 32 56 22 63 16 60 25 61 32 66 27 74 30V34z" />
+        </div>
         <p className="dusk-bye">Un paso a la vez, a tu ritmo.</p>
         <p>Proyecto open source con licencia MIT.</p>
         <a href={REPO}><Code />Ver el código</a>
@@ -161,7 +213,7 @@ export function Landing({ user }: { user: User | null }) {
         <header className="top wrap"><a href="#portada" aria-label="VisionBook, inicio"><Logo /></a><a className="btn ghost small" href={user ? '#app' : '#ingresar'}>{user ? 'Abrir mi plan' : 'Ingresar'}</a></header>
         <main>
           <section className="hero wrap">
-            {/* El año gigante vive detrás de todo el hero (S18): contorno tenue, nunca tapa el titular. */}
+            {/* El año gigante queda parado sobre la cinta, entero y sin nada encima. */}
             <span className="hero-year" aria-hidden="true">{year}</span>
             <div className="hero-copy">
               <h1><Words text={`Plantá tu ${year}`} /> <em>y miralo <span className="hl">crecer</span></em></h1>

@@ -396,9 +396,7 @@ details[open]::details-content { block-size: auto; }
   @keyframes board-out { to { translate: 0 -140px; rotate: -6deg; scale: 1.1; } }
   .hero-phone { animation: phone-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
   @keyframes phone-out { to { translate: 0 -260px; rotate: 4deg; } }
-  .hero-year { animation: year-in 1600ms var(--ease-out) 200ms backwards, year-out linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 120vh; }
-  @keyframes year-out { to { translate: 0 140px; opacity: .5; } }
-  .hero-board, .hero-phone, .hero-year { will-change: transform; }
+  .hero-board, .hero-phone { will-change: transform; }
 
   .landing section:not(.last) h2:not(.screen *) { animation: title-in linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; }
   @keyframes title-in { from { opacity: 0; translate: 0 70px; clip-path: inset(0 0 100% 0); } to { opacity: 1; translate: 0 0; clip-path: inset(-20% -10% -35% -10%); } }
@@ -1000,14 +998,7 @@ input:not([type='range'], [type='file']), textarea, select { min-height: var(--r
 @media (max-width: 599px) { .sticky { justify-content: center; } }
 .foot { padding-bottom: calc(70px + 1rem + 2.5rem); }
 
-/* S18: el año de fondo se desvanece detrás de la columna de texto para que el
-   titular y el subtítulo conserven su contraste AA (medido sobre el compuesto). */
 .hero-copy { position: relative; isolation: isolate; }
-.hero-copy::before { content: ''; position: absolute; z-index: -1; inset: -8% -42% -8% -20%; background: linear-gradient(90deg, var(--fondo) 0 74%, transparent 100%); pointer-events: none; }
-/* En una columna el texto va arriba y el año abajo: el velo se desvanece hacia abajo. */
-@media (max-width: 959px) {
-  .hero-copy::before { inset: -6% -8%; background: linear-gradient(180deg, var(--fondo) 0 78%, transparent 100%); }
-}
 
 /* ==========================================================================
    S19 — cursor y selección: el texto de la interfaz no se comporta como un
@@ -1040,17 +1031,17 @@ button, summary, .btn, .icon-btn, .avatar, .dock, .dock a, .appbar, .fab, .nav-p
 
 /* T10b: pomodoro activo legible + año de fondo más presente, asomando bajo el hero */
 .focus .segmented [aria-pressed='true'] { background: var(--tinta); color: var(--fondo); }
+/* El año se para sobre la cinta: ocupa el aire que queda bajo el tablero y el
+   teléfono, siempre entero y quieto, sin meterse detrás de la cinta al bajar. */
+.hero { padding-bottom: calc(clamp(5.5rem, 40vw, 12rem) * .42); }
 .hero-year {
-  top: auto; bottom: -.1em; margin-top: 0; right: -2vw;
-  color: color-mix(in srgb, var(--fram) 10%, transparent);
-  -webkit-text-stroke: 2px color-mix(in srgb, var(--fram) 62%, transparent);
+  top: auto; right: 0; bottom: -.5rem; margin-top: 0;
+  font-size: clamp(5.5rem, 40vw, 12rem);
+  color: color-mix(in srgb, var(--fram) 16%, transparent);
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--fram) 78%, transparent);
 }
-.hero-year { right: 0; bottom: 0; }
-/* El año entero a la vista: en móvil más grande y dentro del hero (no asoma bajo la cinta). */
-@media (max-width: 959px) { .hero-year { right: 3vw; bottom: .3rem; font-size: clamp(5.5rem, 40vw, 12rem); } }
-/* El velo solo cubre el texto del titular: el año de fondo no se corta */
-.hero-copy::before { inset: -8% -6% -8% -20%; background: linear-gradient(90deg, var(--fondo) 0 82%, transparent 100%); }
-@media (max-width: 959px) { .hero-copy::before { inset: -6% -8%; background: linear-gradient(180deg, var(--fondo) 0 78%, transparent 100%); } }
+@media (max-width: 959px) { .hero-year { left: 0; text-align: center; } }
+@media (min-width: 960px) { .hero { padding-bottom: 9rem; } .hero-year { font-size: clamp(12rem, 17vw, 15.5rem); } }
 
 /* Barra fija anclada al borde inferior: esquinas redondeadas solo arriba,
    sin borde inferior, sale desde fuera de la pantalla (bottom sheet docked). */
@@ -1072,48 +1063,48 @@ button, summary, .btn, .icon-btn, .avatar, .dock, .dock a, .appbar, .fab, .nav-p
 .folds summary { padding: 0 0 var(--renglon); }
 .folds details p { padding: 0 2.5rem var(--renglon) 0; }
 
-/* Footer "atardecer": Sol de Mayo centrado, tres colinas, pasto y un cantero
-   tupido de margaritas, tulipanes, pimpollos y matas. Todo sale de los tokens. */
+/* Footer "atardecer": el sol con el nombre adentro, tres colinas y un cantero
+   de seis especies, matas y dos franjas de pasto. Todo sale de los tokens. */
 .dusk { position: relative; overflow: hidden; background: var(--tinte); border-top: 1.5px solid var(--trazo); }
-.dusk-sky { position: relative; display: grid; place-items: end center; height: clamp(250px, 30vw, 340px); }
+.dusk-sky { position: relative; display: grid; place-items: end center; padding-top: clamp(3rem, 6vw, 4.5rem); }
 .dusk-sky::before { content: ""; position: absolute; left: 50%; bottom: 0; width: min(120vw, 900px); aspect-ratio: 1; translate: -50% 50%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--manteca) 45%, transparent), transparent); }
 .dusk-birds { position: absolute; left: 8%; top: 14%; width: clamp(70px, 12vw, 120px); fill: none; stroke: var(--trazo); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.may-sun { position: relative; display: block; width: clamp(230px, 30vw, 330px); margin-bottom: calc(clamp(230px, 30vw, 330px) * -.16); overflow: visible; }
-.may-rays { animation: dusk-spin 120s linear infinite; }
+.name-sun { position: relative; display: block; width: clamp(300px, 36vw, 440px); margin-bottom: calc(clamp(300px, 36vw, 440px) * -.06); overflow: visible; }
+.sun-rays { animation: dusk-spin 120s linear infinite; }
 @keyframes dusk-spin { to { rotate: 1turn; } }
-.may-rays .straight { fill: var(--manteca); stroke: var(--trazo); stroke-width: 1.6; stroke-linejoin: round; }
-.may-rays .wavy { fill: none; stroke: var(--manteca); stroke-width: 4.5; stroke-linecap: round; }
-.may-disc { fill: var(--manteca); stroke: var(--trazo); stroke-width: 2.2; }
-.may-face path { fill: none; stroke: var(--sobre-manteca); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.may-face .eye { fill: #fff8f5; }
-.may-face .pupil { fill: var(--sobre-manteca); }
-.may-face .cheek { fill: var(--coral); opacity: .55; }
+.sun-rays .straight { fill: var(--manteca); stroke: var(--trazo); stroke-width: 1.4; stroke-linejoin: round; }
+.sun-rays .wavy { fill: none; stroke: var(--manteca); stroke-width: 4; stroke-linecap: round; }
+.sun-disc { fill: var(--manteca); stroke: var(--trazo); stroke-width: 1.8; }
+.sun-ring { fill: none; stroke: var(--sobre-manteca); stroke-width: .8; stroke-dasharray: .1 3.4; stroke-linecap: round; opacity: .6; }
+.name-sun text { font: 400 18px 'Yeseva One', serif; letter-spacing: -.02em; fill: var(--sobre-manteca); }
+.sun-sprout path { fill: none; stroke: var(--sobre-manteca); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sun-sprout .a { fill: var(--coral); } .sun-sprout .b { fill: var(--hoja-clara); }
+.sun-wave { fill: none; stroke: #a93459; stroke-width: 1.8; stroke-linecap: round; }
 .dusk-hills { position: relative; z-index: 2; display: block; width: 100%; height: clamp(110px, 14vw, 180px); margin-top: calc(clamp(110px, 14vw, 180px) * -.55); }
 .dusk-hills path { stroke: var(--trazo); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .dusk-hills .h1 { fill: var(--coral); } .dusk-hills .h2 { fill: var(--fram); } .dusk-hills .h3 { fill: var(--trazo); stroke: none; }
 .dusk-ground { position: relative; z-index: 3; margin-top: -1px; background: var(--trazo); color: color-mix(in srgb, #fff 78%, var(--fram)); text-align: center; padding: 1.6rem 1.25rem calc(70px + 1.6rem); font-size: .94rem; }
 .dusk-ground p { margin: 0 auto .3rem; max-width: 34em; }
 .dusk-ground a { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; font-weight: 600; color: var(--manteca); }
-.dusk-name { font: 400 clamp(2rem, 6vw, 3.2rem)/1 'Yeseva One', serif; color: var(--manteca); letter-spacing: -.02em; margin-bottom: .4rem !important; }
 .dusk-bye { font: 400 clamp(1.1rem, 3vw, 1.5rem)/1.25 'Yeseva One', serif; color: #fff8f5; margin-bottom: .6rem !important; }
-.dusk-grass { position: absolute; inset: auto 0 100% 0; height: 16px; margin-bottom: -2px; background: var(--hoja);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 22'%3E%3Cpath d='M0 22L4 6 7 22 11 2 14 22 18 9 21 22 25 0 28 22 32 8 35 22 39 3 42 22 46 10 49 22 53 1 56 22 60 7V22z'/%3E%3C/svg%3E") repeat-x 0 100% / 44px 16px;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 22'%3E%3Cpath d='M0 22L4 6 7 22 11 2 14 22 18 9 21 22 25 0 28 22 32 8 35 22 39 3 42 22 46 10 49 22 53 1 56 22 60 7V22z'/%3E%3C/svg%3E") repeat-x 0 100% / 44px 16px; }
-.dusk-bed { position: absolute; inset: auto 0 100% 0; height: 0; }
-.dusk-flower { position: absolute; bottom: -6px; width: auto; aspect-ratio: 40 / 100; overflow: visible; transform-origin: 50% 100%; animation: dusk-sway 5s ease-in-out infinite alternate; }
-.dusk-flower.bush { animation: none; }
-.dusk-flower .stem { fill: none; stroke: var(--hoja-clara); stroke-width: 3; stroke-linecap: round; }
-.dusk-flower .leaf { fill: var(--hoja-clara); stroke: var(--trazo); stroke-width: 1.2; }
-.dusk-flower.bush .leaf { fill: var(--hoja); }
-.dusk-flower .bloom ellipse, .dusk-flower .petal { stroke: var(--trazo); stroke-width: 1.2; }
-.dusk-flower.sol .bloom ellipse, .dusk-flower.sol .petal { fill: var(--manteca); }
-.dusk-flower.coral .bloom ellipse, .dusk-flower.coral .petal { fill: var(--coral); }
-.dusk-flower.sobre .bloom ellipse, .dusk-flower.sobre .petal { fill: #fff8f5; }
-.dusk-flower .core { fill: var(--fram); stroke: var(--trazo); stroke-width: 1.2; }
-@keyframes dusk-sway { from { rotate: -4deg; } to { rotate: 4deg; } }
-@media (max-width: 599px) { .dusk-flower:nth-child(4n+2) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .may-rays, .dusk-flower { animation: none; } }
-/* Cantero con más presencia: las plantas crecen un 35% desde la base. */
-.dusk-flower { scale: 1.35; }
-@media (max-width: 599px) { .dusk-flower { scale: 1.1; } }
+.dusk-bed { position: absolute; inset: auto 0 100% 0; height: 0; --k: clamp(1.12, .9 + (100vw - 320px) / 1600px, 1.75); }
+.grass { position: absolute; left: 0; bottom: -2px; width: 100%; height: 34px; }
+.grass.lejos { fill: color-mix(in srgb, var(--hoja) 62%, var(--trazo)); }
+.grass.cerca { fill: var(--hoja); }
+.sprout { position: absolute; bottom: -1px; height: calc(var(--h) * var(--k)); translate: -50% 0; overflow: visible; transform-origin: 50% 100%; animation: dusk-sway 5s ease-in-out infinite alternate; --flor: var(--coral); }
+.sprout.bush { animation: none; }
+.sprout.sol { --flor: var(--manteca); } .sprout.sobre { --flor: #fff8f5; } .sprout.fram { --flor: color-mix(in srgb, var(--fram) 70%, #fff8f5); }
+.sprout :is(.leaf, .petal, .core) { stroke: var(--trazo); stroke-width: 1.3; stroke-linejoin: round; }
+.sprout :is(.stem, .frond, .rib, .vein, .tuftlet) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sprout .stem { stroke: var(--hoja-clara); stroke-width: 2.6; } .sprout .frond { stroke: var(--hoja-clara); stroke-width: 1.8; }
+.sprout .leaf { fill: var(--hoja-clara); } .sprout .leaf.alt { fill: var(--hoja); }
+.sprout.bush .leaf { fill: var(--hoja); } .sprout.bush .petal { stroke-width: 1.1; }
+.sprout .rib { stroke: var(--hoja); stroke-width: 1.2; } .sprout .tuftlet { stroke: var(--hoja-clara); stroke-width: 2.4; }
+.sprout .petal { fill: var(--flor); } .sprout .petal.back { fill: color-mix(in srgb, var(--flor) 74%, var(--fram)); }
+.sprout .vein { stroke: color-mix(in srgb, var(--flor) 60%, var(--fram)); stroke-width: 1.2; }
+.sprout .core { fill: var(--manteca); } .sprout.sol .core { fill: var(--fram); }
+.sprout .seed { fill: var(--sobre-manteca); } .sprout.daisy.sol .seed { fill: var(--manteca); }
+@keyframes dusk-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+@media (max-width: 767px) { .sprout.wide { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sun-rays, .sprout { animation: none; } }
