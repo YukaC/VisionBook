@@ -1066,13 +1066,18 @@ button, summary, .btn, .icon-btn, .avatar, .dock, .dock a, .appbar, .fab, .nav-p
 .dusk-sky::before { content: ""; position: absolute; left: 50%; bottom: 0; width: min(120vw, 900px); aspect-ratio: 1; translate: -50% 50%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--manteca) 45%, transparent), transparent); }
 .dusk-birds { position: absolute; left: 8%; top: 14%; width: clamp(70px, 12vw, 120px); fill: none; stroke: var(--trazo); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.name-sun { position: relative; display: block; width: clamp(300px, 36vw, 440px); margin-bottom: calc(clamp(300px, 36vw, 440px) * -.06); overflow: visible; }
+/* Sol saliente: el tercio de abajo queda detrás de las colinas y sube al llegar al pie. */
+.name-sun { --sol: clamp(330px, 260px + 22vw, 540px); position: relative; display: block; width: var(--sol); margin-bottom: calc(var(--sol) * -.335); overflow: visible; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .name-sun { animation: sun-rise linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+  @keyframes sun-rise { from { translate: 0 38%; } }
+} }
 .sun-rays { animation: dusk-spin 120s linear infinite; }
 @keyframes dusk-spin { to { rotate: 1turn; } }
 .sun-rays .straight { fill: var(--manteca); stroke: var(--trazo); stroke-width: 1.4; stroke-linejoin: round; }
 .sun-rays .wavy { fill: none; stroke: var(--manteca); stroke-width: 4; stroke-linecap: round; }
 .sun-disc { fill: var(--manteca); stroke: var(--trazo); stroke-width: 1.8; }
-.name-sun text { font: 400 31px 'Yeseva One', serif; letter-spacing: -.02em; fill: var(--sobre-manteca); }
+.name-sun text { font: 400 29px 'Yeseva One', serif; letter-spacing: -.02em; fill: var(--sobre-manteca); }
 .dusk-hills { position: relative; z-index: 2; display: block; width: 100%; height: clamp(110px, 14vw, 180px); margin-top: calc(clamp(110px, 14vw, 180px) * -.55); }
 .dusk-hills path { stroke: var(--trazo); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .dusk-hills .h1 { fill: var(--coral); } .dusk-hills .h2 { fill: var(--fram); } .dusk-hills .h3 { fill: var(--trazo); stroke: none; }

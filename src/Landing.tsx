@@ -56,7 +56,7 @@ const Fold = ({ title, children }: { title: string; children: ReactNode }) => (
   <details><summary><span>{title}</span><Plus className="plus" /></summary><p>{children}</p></details>
 );
 
-/* Sol del pie: 32 rayos que alternan rectos y flamígeros, con el nombre dentro del disco. */
+/* Sol del pie: 32 rayos que alternan rectos y flamígeros, con el nombre en la parte del disco que asoma. */
 const SUN_RAYS = Array.from({ length: 32 }, (_, i) => i * 11.25);
 const NameSun = () => (
   <svg className="name-sun" viewBox="-100 -100 200 200" role="img" aria-label="VisionBook">
@@ -66,7 +66,7 @@ const NameSun = () => (
         : <path key={r} className="straight" transform={`rotate(${r})`} d="M-5.5 -59L0 -98 5.5 -59z" />)}
     </g>
     <circle className="sun-disc" r="60" />
-    <text textAnchor="middle"><tspan x="0" y="-2">Vision</tspan><tspan x="0" y="25">Book</tspan></text>
+    <text textAnchor="middle"><tspan x="0" y="-13">Vision</tspan><tspan x="0" y="12">Book</tspan></text>
   </svg>
 );
 
@@ -157,7 +157,7 @@ function Dusk() {
         <NameSun />
       </div>
       <svg className="dusk-hills" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-        <path className="h1" d="M0 70C150 30 300 40 450 70S760 110 900 70 1100 30 1200 55V200H0z" />
+        <path className="h1" d="M0 66C120 32 240 38 370 66S690 98 840 64 1080 30 1200 55V200H0z" />
         <path className="h2" d="M0 120C180 85 330 110 520 120S860 95 1000 110 1140 125 1200 112V200H0z" />
         <path className="h3" d="M0 165C220 140 420 168 640 160S1000 140 1200 158V200H0z" />
       </svg>
