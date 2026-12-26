@@ -1,19 +1,19 @@
 :root, [data-paleta='rosa'] {
-  --fondo: #fbf1f2; --banda: #f5dfe2; --panel: #fffbfa; --tinte: #fae7e8; --tinta: #3d1b2d; --suave: #755463; --linea: #ecd3d8;
+  --fondo: #fbf1f2; --banda: #f5dfe2; --panel: #fffbfa; --tinte: #fae7e8; --tinta: #3d1b2d; --suave: #643f50; --linea: #ecd3d8;
   --fram: #a93459; --fram-osc: #8d2648; --sobre: #fff8f5; --coral: #e2798a; --hoja: #5f7f4d; --hoja-clara: #8aa673; --manteca: #f3cf73; --sombra: #3d1b2d14;
   --texto-acento: #a02d52;
   --trazo: #3d1b2d; --trazo-sombra: #3d1b2d; --marca: color-mix(in srgb, #f3cf73 88%, transparent);
   --sobre-manteca: #3d1b2d; --agua: #8fb8bd; --agua-tinta: #5b9198;
 }
 [data-paleta='salvia'] {
-  --fondo: #f0f4ec; --banda: #dce6d4; --panel: #fcfdf9; --tinte: #e6eddf; --tinta: #23331f; --suave: #586a51; --linea: #d3dfca;
+  --fondo: #f0f4ec; --banda: #dce6d4; --panel: #fcfdf9; --tinte: #e6eddf; --tinta: #23331f; --suave: #45573e; --linea: #d3dfca;
   --fram: #47693a; --fram-osc: #365329; --sobre: #fbfdf6; --coral: #dc7f77; --hoja: #5f7f4d; --hoja-clara: #8aa673; --manteca: #edc664; --sombra: #23331f14;
   --texto-acento: #3f6032;
   --trazo: #23331f; --trazo-sombra: #23331f; --marca: color-mix(in srgb, #edc664 88%, transparent);
   --sobre-manteca: #3d1b2d; --agua: #8fb8bd; --agua-tinta: #4f858c;
 }
 [data-paleta='noche'] {
-  --fondo: #24121d; --banda: #1a0c14; --panel: #331c2a; --tinte: #442637; --tinta: #fbe9e9; --suave: #cba7b4; --linea: #55344a;
+  --fondo: #24121d; --banda: #1a0c14; --panel: #331c2a; --tinte: #442637; --tinta: #fbe9e9; --suave: #dec3cd; --linea: #55344a;
   --fram: #f0a0b0; --fram-osc: #f7bac5; --sobre: #38152a; --coral: #e2798a; --hoja: #8fb07a; --hoja-clara: #b4cd9f; --manteca: #f3cf73; --sombra: #00000040;
   --texto-acento: #f3aebb; color-scheme: dark;
   --trazo: #8a5873; --trazo-sombra: #0b0308; --marca: color-mix(in srgb, #f3cf73 34%, transparent);
@@ -42,7 +42,7 @@ svg.lucide { width: 1.25em; height: 1.25em; stroke-width: 1.8; flex: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .6rem 1.4rem; border-radius: 14px; background: var(--fram); color: var(--sobre); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out); }
 .btn:hover { background: var(--fram-osc); }
 .btn:active { transform: scale(.97); }
-.btn:disabled { opacity: .5; }
+.btn:disabled { background: var(--tinte); color: var(--suave); }
 .btn.small { min-height: 42px; padding: .4rem 1rem; border-radius: 12px; font-size: .94rem; }
 .btn.big { min-height: 56px; padding: .8rem 1.9rem; border-radius: 16px; font-size: 1.06rem; }
 .btn.wide { width: 100%; }
@@ -60,7 +60,7 @@ input:not([type='range'], [type='file']), textarea, select { width: 100%; min-wi
 textarea { resize: vertical; line-height: 1.5; }
 input:focus, textarea:focus, select:focus { outline: 0; border-color: var(--fram); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fram) 18%, transparent); }
 input[aria-invalid] { border-color: var(--fram); }
-::placeholder { color: var(--suave); opacity: .85; }
+::placeholder { color: var(--suave); opacity: 1; }
 input[type='range'] { accent-color: var(--fram); width: 100%; height: 32px; }
 .form-error { color: var(--texto-acento); font-weight: 600; font-size: .95rem; }
 .with-btn { position: relative; display: block; }
@@ -224,7 +224,7 @@ button.piece:focus-visible { outline: 0; }
 .leaves svg.lucide { width: 28px; height: 28px; stroke-width: 1.5; transition: transform 260ms var(--ease-pop), fill var(--t-fast) ease, color var(--t-fast) ease; }
 .leaves button:active:not(:disabled) svg.lucide { transform: scale(.9); }
 .leaves [aria-pressed='true'] svg { fill: var(--area); color: var(--area); stroke: var(--panel); stroke-width: 1.2; transform: scale(1.12); }
-.leaves button:hover:not(:disabled) { background: var(--tinte); } .leaves button:disabled { opacity: .45; }
+.leaves button:hover:not(:disabled) { background: var(--tinte); } .leaves button:disabled svg { opacity: .5; }
 .week-plant { text-align: center; } .week-plant .plant { max-width: 180px; margin: 0 auto; } .week-plant .big { font: 400 2.5rem/1.2 'Yeseva One', serif; } .week-plant p:last-child { color: var(--suave); }
 .by-area > div { display: grid; grid-template-columns: 1fr auto; gap: .45rem; margin-top: 1rem; } .by-area .bar { grid-column: 1 / -1; } .by-area b { font-weight: 600; }
 
@@ -386,7 +386,7 @@ details[open]::details-content { block-size: auto; }
   @keyframes grow-x { to { scale: 1 1; } }
 
   .hero-copy { animation: copy-out linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
-  @keyframes copy-out { to { opacity: .1; translate: 0 -90px; scale: .94; } }
+  @keyframes copy-out { to { translate: 0 -90px; scale: .94; } }
   .hero-board { animation: board-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
   @keyframes board-out { to { translate: 0 -140px; rotate: -6deg; scale: 1.1; } }
   .hero-phone { animation: phone-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
@@ -394,29 +394,29 @@ details[open]::details-content { block-size: auto; }
   .hero-board, .hero-phone { will-change: transform; }
 
   .landing section:not(.last) h2:not(.screen *) { animation: title-in linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; }
-  @keyframes title-in { from { opacity: 0; translate: 0 70px; clip-path: inset(0 0 100% 0); } to { opacity: 1; translate: 0 0; clip-path: inset(-20% -10% -35% -10%); } }
+  @keyframes title-in { from { opacity: 0; translate: 0 70px; clip-path: inset(0 0 100% 0); } 35% { opacity: 1; } to { opacity: 1; translate: 0 0; clip-path: inset(-20% -10% -35% -10%); } }
 
   .notes li { animation: note-in linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
   .notes li:nth-child(1) { --spin: -16deg; --dx: -60px; } .notes li:nth-child(2) { --spin: 13deg; --dx: 40px; animation-range: entry 6% cover 40%; }
   .notes li:nth-child(3) { --spin: -10deg; --dx: -30px; animation-range: entry 12% cover 46%; } .notes li:nth-child(4) { --spin: 18deg; --dx: 70px; animation-range: entry 18% cover 52%; }
-  @keyframes note-in { from { opacity: 0; translate: var(--dx) 180px; rotate: var(--spin); scale: 1.2; } to { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; } }
+  @keyframes note-in { from { opacity: 0; translate: var(--dx) 180px; rotate: var(--spin); scale: 1.2; } 35% { opacity: 1; } to { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; } }
 
-  .rail { perspective: 1400px; animation: rail-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-  @keyframes rail-in { from { opacity: 0; translate: 35% 0; } }
+  .rail { perspective: 1400px; animation: rail-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  @keyframes rail-in { from { opacity: 0; translate: 35% 0; } 35% { opacity: 1; } }
   .rail figure { animation: rail-focus linear both; animation-timeline: view(inline); }
-  @keyframes rail-focus { 0% { scale: .82; opacity: .45; rotate: y 18deg; } 30%, 70% { scale: 1; opacity: 1; rotate: y 0deg; } 100% { scale: .82; opacity: .45; rotate: y -18deg; } }
+  @keyframes rail-focus { 0% { scale: .82; rotate: y 18deg; } 30%, 70% { scale: 1; rotate: y 0deg; } 100% { scale: .82; rotate: y -18deg; } }
 
   .can .vig { animation: vig-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
   @keyframes vig-in { from { clip-path: inset(24% 18% 24% 18% round 80px); scale: .92; } to { clip-path: inset(0 round 22px); scale: 1; } }
   .can .vig > * { animation: vig-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
   @keyframes vig-zoom { from { scale: 1.4; } }
   .can article > div:last-child { animation: text-in linear both; animation-timeline: view(); animation-range: entry 15% cover 40%; }
-  @keyframes text-in { from { opacity: 0; translate: 0 50px; } }
+  @keyframes text-in { from { opacity: 0; translate: 0 50px; } 35% { opacity: 1; } }
   .features li { animation: feature-in linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
-  @keyframes feature-in { from { opacity: 0; translate: 0 46px; } }
+  @keyframes feature-in { from { opacity: 0; translate: 0 46px; } 35% { opacity: 1; } }
 
   .folds details { animation: fold-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-  @keyframes fold-in { from { opacity: 0; translate: 90px 0; } }
+  @keyframes fold-in { from { opacity: 0; translate: 90px 0; } 35% { opacity: 1; } }
 
   .close-art { animation: close-in linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
   @keyframes close-in { from { clip-path: inset(12% 14% 12% 14% round 90px); scale: .88; } to { clip-path: inset(0 round 22px); scale: 1; } }
@@ -427,7 +427,7 @@ details[open]::details-content { block-size: auto; }
   .last { animation: last-in linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
   @keyframes last-in { from { clip-path: circle(10% at 50% 90%); } to { clip-path: circle(120% at 50% 50%); } }
   .last .wrap > :not(.close-art) { animation: last-text linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
-  @keyframes last-text { from { opacity: 0; scale: .8; translate: 0 60px; } }
+  @keyframes last-text { from { opacity: 0; scale: .8; translate: 0 60px; } 35% { opacity: 1; } }
 }
 
 /* Sin scroll timelines (Firefox): revelado al entrar en pantalla */
@@ -517,7 +517,7 @@ input:not([type='range'], [type='file']):focus-visible, textarea:focus-visible {
 .area { font-weight: 700; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; }
 
 /* Navegación: dock flotante de vidrio (las mini pantallas de la landing lo muestran quieto) */
-.dock { background: color-mix(in srgb, var(--panel) 78%, transparent); backdrop-filter: blur(18px) saturate(1.7); -webkit-backdrop-filter: blur(18px) saturate(1.7); }
+.dock { background: color-mix(in srgb, var(--panel) 95%, transparent); backdrop-filter: blur(18px) saturate(1.7); -webkit-backdrop-filter: blur(18px) saturate(1.7); }
 .dock [aria-current], .dock [data-on] { background: transparent; color: var(--sobre); }
 .dock [aria-current] svg { transform: translateY(-1px) scale(1.12); }
 .screen .dock { position: absolute; bottom: 10px; left: 50%; width: calc(100% - 1.2rem); padding: 4px; background: var(--panel); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 2px 2px 0 var(--trazo-sombra); }
@@ -823,7 +823,7 @@ button.piece[data-target]::after { box-shadow: inset 0 0 0 4px var(--sobre), ins
 .pomo-cycle i[data-on] { background: var(--fram); }
 .focus .pomo-modes { display: flex; width: 100%; margin: .45rem 0 0; }
 .focus .pomo-modes button { flex: 1 1 0; min-width: 0; min-height: 40px; padding: .2rem .35rem; font-size: .8rem; line-height: 1.15; white-space: normal; }
-.focus .pomo-modes small { font-size: .78em; opacity: .75; font-variant-numeric: tabular-nums; }
+.focus .pomo-modes small { font-size: .78em; font-variant-numeric: tabular-nums; }
 
 /* S15: en Semana la tira desaparece y el pager del tablero manda */
 .hoy-bar[data-tab='semana'] { justify-content: flex-end; }
