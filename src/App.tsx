@@ -2,8 +2,10 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { Auth } from './Auth.tsx';
 import { Landing } from './Landing.tsx';
 import { backend, type User } from './lib/backend.ts';
+import { DEFAULT_ROUTE, resolveView } from './lib/nav.ts';
 import { StoreProvider } from './lib/store.tsx';
-import { Shell, isView } from './Shell.tsx';
+import { targetYear } from './lib/year.ts';
+import { Shell } from './Shell.tsx';
 
 const subscribe = (f: () => void) => {
   addEventListener('hashchange', f);
@@ -16,7 +18,8 @@ export function App() {
   // undefined: todavía no sabemos si hay sesión.
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [failed, setFailed] = useState('');
-  const view = path.startsWith('app-') ? path.slice(4) : 'inicio';
+  const view = path.startsWith('app-') ? path.slice(4) : '';
+  const route = resolveView(view) ?? DEFAULT_ROUTE;
   const head = path.startsWith('app-') ? 'app' : path;
 
   const check = useCallback(() => {
@@ -25,6 +28,7 @@ export function App() {
   }, []);
   useEffect(check, [check]);
   useEffect(() => { window.scrollTo(0, 0); }, [head]);
+  useEffect(() => { document.title = `VisionBook · Tu ${targetYear()} en un solo lugar`; }, []);
   const expired = useCallback(() => setUser(null), []);
 
   const wantsApp = head === 'app';
@@ -35,7 +39,7 @@ export function App() {
     if (!user) return <Auth mode={head === 'crear-cuenta' ? 'crear' : 'ingresar'} gated={wantsApp} onUser={(u) => { setUser(u); if (!wantsApp) go('app'); }} />;
     return (
       <StoreProvider key={user.email} user={user} onExpired={expired}>
-        <Shell view={isView(view) ? view : 'inicio'} onLeave={() => { setUser(null); go('portada'); }} />
+        <Shell view={route.view} mode={route.mode} onLeave={() => { setUser(null); go('portada'); }} />
       </StoreProvider>
     );
   }

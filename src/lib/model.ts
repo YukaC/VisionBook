@@ -1,4 +1,5 @@
 import { addDays, weekday, weekOf } from './dates.ts';
+import { targetYear } from './year.ts';
 
 export const AREAS = {
   oficio: { name: 'Trabajo y proyectos', short: 'Trabajo' },
@@ -26,7 +27,8 @@ export type Day = { mood?: number; water?: number; thanks?: string; best?: strin
 export type Theme = 'rosa' | 'salvia' | 'noche';
 export type State = {
   v: 1;
-  profile: { name: string; word: string; phrase: string; theme: Theme };
+  /** `nick` es opcional: los estados guardados antes de T9 no lo traen y se leen como ''. */
+  profile: { name: string; nick?: string; word: string; phrase: string; theme: Theme };
   boards: Record<BoardId, Cell[]>;
   tasks: Task[];
   routines: Routine[];
@@ -42,12 +44,18 @@ export const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), (
 const art = (name: string): Cell => ({ kind: 'art', art: name });
 const text = (t: string, tone: Tone): Cell => ({ kind: 'text', text: t, tone });
 
-export function newState(name: string): State {
+/** Cómo se saluda y se muestra a la persona: el apodo si está, si no el nombre. */
+export const displayName = (profile: { name: string; nick?: string }): string =>
+  (profile.nick ?? '').trim() || profile.name;
+
+export function newState(name: string, nick = ''): State {
+  // El año de la portada sale de `targetYear()` solo al crear el estado: los
+  // tableros que ya estaban guardados conservan su texto tal cual se guardó.
   return {
     v: 1,
-    profile: { name, word: '', phrase: '', theme: 'rosa' },
+    profile: { name, nick: nick.slice(0, 24), word: '', phrase: '', theme: 'rosa' },
     boards: {
-      portada: [art('ventana'), art('taza'), art('mar'), text('2027, con raíz', 'frambuesa'), art('brote'), art('cuaderno'), art('flores'), art('bici')],
+      portada: [art('ventana'), art('taza'), art('mar'), text(`${targetYear()}, con raíz`, 'frambuesa'), art('brote'), art('cuaderno'), art('flores'), art('bici')],
       oficio: [art('lampara'), art('cuaderno'), art('montana'), text('Un paso por vez', 'ciruela'), art('frasco'), art('libros'), art('brote'), art('taza')],
       cuerpo: [art('montana'), art('bici'), art('mar'), text('Dormir también suma', 'hoja'), art('taza'), art('brote'), art('ventana'), art('flores')],
       vinculos: [art('flores'), art('tazas'), art('mar'), text('Llamar más seguido', 'rosa'), art('casa'), art('disco'), art('valija'), art('taza')],
@@ -80,6 +88,17 @@ export function sendStep(s: State, goal: Goal, stepId: string, date: string) {
   if (open) open.date = date;
   else s.tasks.push({ id: uid(), date, title: step.title, area: goal.area, done: step.done, goalId: goal.id, stepId });
 }
+/** Altas compartidas por los formularios de cada sección y la captura rápida. */
+export function addTask(s: State, t: { title: string; date: string; time?: string; area?: Area }) {
+  s.tasks.push({ id: uid(), date: t.date, title: t.title, done: false, time: t.time || undefined, area: t.area });
+}
+export function addHabit(s: State, h: { title: string; area: Area; target: number }) {
+  s.habits.push({ id: uid(), title: h.title, area: h.area, target: h.target, marks: [] });
+}
+export function addGoal(s: State, g: { title: string; why: string; area: Area; month: number }) {
+  s.goals.unshift({ id: uid(), title: g.title, why: g.why, area: g.area, month: g.month, steps: [] });
+}
+
 export const toggleIn = <T,>(list: T[], v: T) => {
   const i = list.indexOf(v);
   if (i < 0) list.push(v);

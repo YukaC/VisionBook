@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { Download, LogOut } from 'lucide-react';
 import { backend } from '../lib/backend.ts';
-import type { Theme } from '../lib/model.ts';
+import { displayName, type Theme } from '../lib/model.ts';
 import { saveFile } from '../lib/save.ts';
 import { useStore } from '../lib/store.tsx';
 import { Dialog } from '../ui.tsx';
+import { SectionMark } from './parts.tsx';
 
 const THEMES: [Theme, string][] = [['rosa', 'Rosa mosqueta'], ['salvia', 'Salvia'], ['noche', 'Noche de ciruela']];
 
@@ -13,7 +14,7 @@ export function Ajustes({ onLeave }: { onLeave: () => void }) {
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState('');
   const { profile } = state;
-  const field = (k: 'name' | 'word' | 'phrase') => ({ value: profile[k], onChange: (e: { target: { value: string } }) => update((s) => { s.profile[k] = e.target.value; }) });
+  const field = (k: 'name' | 'nick' | 'word' | 'phrase') => ({ value: profile[k] ?? '', onChange: (e: { target: { value: string } }) => update((s) => { s.profile[k] = e.target.value; }) });
   const exportAll = () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     saveFile(blob, 'visionbook-mis-datos.json').catch((e: Error) => say(e.message));
@@ -35,11 +36,13 @@ export function Ajustes({ onLeave }: { onLeave: () => void }) {
   };
   return (
     <>
-      <header className="view-head"><h1>Ajustes</h1><p>{user.email}</p></header>
+      <header className="view-head"><SectionMark id="ajustes" /><h1>Ajustes</h1><p>{user.email}</p></header>
       <div className="stack narrow">
         <section className="panel stack">
           <h2>Sobre vos</h2>
+          <p className="soft">Te saludamos como <b>{displayName(profile)}</b>.</p>
           <label>Tu nombre<input maxLength={60} {...field('name')} /></label>
+          <label>Apodo<input maxLength={24} placeholder="Como querés que te llamemos" {...field('nick')} /></label>
           <label>Tu palabra del año<input maxLength={24} placeholder="Por ejemplo, calma" {...field('word')} /></label>
           <label>Una frase para leer al empezar el día<input maxLength={120} {...field('phrase')} /></label>
         </section>

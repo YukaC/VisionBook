@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { ApiError, backend, type User } from './lib/backend.ts';
 import { newState } from './lib/model.ts';
+import { rememberNick } from './lib/store.tsx';
 import { Board, Logo } from './ui.tsx';
 
 const cells = newState('').boards.portada;
@@ -26,9 +27,13 @@ export function Auth({ mode: initial, gated, onUser }: { mode: 'crear' | 'ingres
     setBusy(true);
     setError(null);
     try {
-      onUser(creating
-        ? await backend.register({ name: v('name'), email: v('email'), password: v('password') })
-        : await backend.login({ email: v('email'), password: v('password') }));
+      if (creating) {
+        const u = await backend.register({ name: v('name'), email: v('email'), password: v('password') });
+        rememberNick(u.email, v('nick'));
+        onUser(u);
+      } else {
+        onUser(await backend.login({ email: v('email'), password: v('password') }));
+      }
     } catch (err) {
       setError({ message: (err as Error).message, field: err instanceof ApiError ? err.field : undefined });
       setBusy(false);
@@ -46,6 +51,7 @@ export function Auth({ mode: initial, gated, onUser }: { mode: 'crear' | 'ingres
           <p className="soft">{creating ? 'Es gratis. Con tu cuenta seguís desde el celu o la compu.' : 'Tu tablero, tus metas y tu diario están detrás de tu cuenta.'}</p>
           <form onSubmit={submit} noValidate key={mode}>
             {creating && <label>Tu nombre<input name="name" autoComplete="given-name" maxLength={60} required {...bad('name')} /></label>}
+            {creating && <label>Apodo (opcional)<input name="nick" autoComplete="nickname" maxLength={24} /><small>Si querés que te llamemos distinto que tu nombre.</small></label>}
             <label>Mail<input name="email" type="email" autoComplete="email" inputMode="email" required {...bad('email')} /></label>
             <label>Contraseña
               <span className="with-btn">

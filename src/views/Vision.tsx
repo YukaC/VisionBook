@@ -5,12 +5,14 @@ import { backend } from '../lib/backend.ts';
 import { FORMATS, TONES, renderBoard, shrinkPhoto, type Format } from '../lib/board.ts';
 import { AREAS, BOARD_IDS, uid, type BoardId, type Cell, type Tone } from '../lib/model.ts';
 import { saveFile } from '../lib/save.ts';
+import { swapCells } from '../lib/swap.ts';
 import { useStore } from '../lib/store.tsx';
 import { Art, Board, Dialog, Piece } from '../ui.tsx';
+import { SectionMark } from './parts.tsx';
 
 const nameOf = (b: BoardId) => (b === 'portada' ? 'Portada' : AREAS[b].name);
 
-function CellEditor({ cell, onChange, onClose }: { cell: Cell; onChange: (c: Cell) => void; onClose: () => void }) {
+function CellEditor({ cell, index, count, onMove, onChange, onClose }: { cell: Cell; index: number; count: number; onMove: (to: number) => void; onChange: (c: Cell) => void; onClose: () => void }) {
   const { say } = useStore();
   const [tab, setTab] = useState<'photo' | 'text' | 'art'>(cell.kind);
   const [text, setText] = useState(cell.kind === 'text' ? cell.text : '');
@@ -31,6 +33,13 @@ function CellEditor({ cell, onChange, onClose }: { cell: Cell; onChange: (c: Cel
   }
   return (
     <Dialog title="Cambiar esta pieza" onClose={onClose}>
+      <div className="stack">
+        <label>Mover a…
+          <select value={index} onChange={(e) => { const to = Number(e.target.value); if (to !== index) { onMove(to); onClose(); } }}>
+            {Array.from({ length: count }, (_, i) => <option key={i} value={i}>Pieza {i + 1}</option>)}
+          </select>
+        </label>
+      </div>
       <div className="segmented">{([['photo', 'Foto'], ['text', 'Frase'], ['art', 'Dibujo']] as const).map(([id, n]) => <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{n}</button>)}</div>
       {tab === 'photo' && (
         <div className="stack">
@@ -70,6 +79,10 @@ export function Vision() {
     if (old.kind === 'photo' && (next.kind !== 'photo' || next.id !== old.id)) void backend.dropPhoto(old.id).catch(() => {});
     update((s) => { s.boards[board][i] = next; });
   };
+  const swap = (from: number, to: number) => {
+    if (from === to) return;
+    update((s) => { s.boards[board] = swapCells(s.boards[board], from, to); });
+  };
   async function download() {
     setBusy(true);
     try {
@@ -82,14 +95,14 @@ export function Vision() {
   }
   return (
     <>
-      <header className="view-head"><h1>Tu vision board</h1><p>Tocá una pieza para poner tu foto, una frase o un dibujo.</p></header>
+      <header className="view-head"><SectionMark id="vision" /><h1>Tu vision board</h1><p>Tocá una pieza para poner tu foto, una frase o un dibujo.</p></header>
       <div className="chips" role="group" aria-label="Tablero">{BOARD_IDS.map((b) => <button key={b} aria-pressed={b === board} onClick={() => setBoard(b)}>{nameOf(b)}</button>)}</div>
       <div className="board-tools">
         <div className="segmented" role="group" aria-label="Formato">{(Object.keys(FORMATS) as Format[]).map((f) => <button key={f} aria-pressed={f === format} onClick={() => setFormat(f)}>{FORMATS[f].name}</button>)}</div>
         <button className="btn small" onClick={download} disabled={busy}><Download />{busy ? 'Armando…' : 'Descargar'}</button>
       </div>
-      <div className="board-stage" data-format={format}><Board cells={cells} format={format} onPick={setPicked} /></div>
-      {picked !== null && <CellEditor cell={cells[picked]} onChange={(c) => change(picked, c)} onClose={() => setPicked(null)} />}
+      <div className="board-stage" data-format={format}><Board cells={cells} format={format} onPick={setPicked} onSwap={swap} /></div>
+      {picked !== null && <CellEditor cell={cells[picked]} index={picked} count={cells.length} onMove={(to) => { if (picked !== null) swap(picked, to); }} onChange={(c) => change(picked, c)} onClose={() => setPicked(null)} />}
     </>
   );
 }

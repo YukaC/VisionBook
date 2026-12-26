@@ -1,9 +1,38 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
-import { AREAS, AREA_IDS, toggleIn, toggleTask, uid, type Area, type Routine, type Task } from '../lib/model.ts';
+import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { ArrowRight, BookHeart, Check, ChevronLeft, ChevronRight, Images, Leaf, Settings, Sun, Target, Trash2 } from 'lucide-react';
+import { AREAS, AREA_IDS, addTask, toggleIn, toggleTask, type Area, type Routine, type Task } from '../lib/model.ts';
 import { DAYS, addDays, dayNumber, longDate, today, weekOf } from '../lib/dates.ts';
+import { useExit } from '../lib/presence.tsx';
 import { useStore } from '../lib/store.tsx';
 import { AreaTag } from '../ui.tsx';
+
+/** Única fuente de nombre + ícono de cada sección (la usan la nav de Shell y los encabezados). */
+export const SECTION_META = {
+  hoy: { name: 'Hoy', icon: Sun },
+  metas: { name: 'Metas', icon: Target },
+  habitos: { name: 'Hábitos', icon: Leaf },
+  vision: { name: 'Visión', icon: Images },
+  diario: { name: 'Diario', icon: BookHeart },
+  ajustes: { name: 'Ajustes', icon: Settings },
+} as const;
+export type SectionId = keyof typeof SECTION_META;
+
+/** Distintivo + nombre de la sección arriba de cada `.view-head`, para saber siempre dónde estás. */
+export function SectionMark({ id, extra }: { id: SectionId; extra?: ReactNode }) {
+  const { name, icon: Icon } = SECTION_META[id];
+  return (
+    <p className="eyebrow">
+      <span className="sec-badge" aria-hidden="true"><Icon /></span>
+      <span>{name}</span>
+      {extra && <><span className="eyebrow-sep" aria-hidden="true">·</span>{extra}</>}
+    </p>
+  );
+}
+
+/** Chip de ícono para los títulos de panel (un solo acento, consistente). */
+export const PanelChip = ({ icon: Icon }: { icon: typeof Sun }) => (
+  <span className="chip" aria-hidden="true"><Icon /></span>
+);
 
 export function WeekStrip({ date, onPick }: { date: string; onPick: (d: string) => void }) {
   const { state } = useStore();
@@ -23,14 +52,17 @@ export function WeekStrip({ date, onPick }: { date: string; onPick: (d: string) 
 
 export function TaskRow({ task, compact }: { task: Task; compact?: boolean }) {
   const { update } = useStore();
+  const row = useRef<HTMLLIElement>(null);
+  const exit = useExit();
+  const remove = () => exit(row.current, () => update((s) => { s.tasks = s.tasks.filter((x) => x.id !== task.id); }));
   return (
-    <li className="row" data-done={task.done ? '' : undefined}>
+    <li ref={row} className="row" data-done={task.done ? '' : undefined}>
       <button className="check" role="checkbox" aria-checked={task.done} aria-label={task.title} onClick={() => update((s) => toggleTask(s, task.id))}><Check /></button>
       <div className="row-text"><span>{task.title}</span>{!compact && (task.time || task.area) && <small>{task.time && <time>{task.time}</time>}{task.area && <AreaTag area={task.area} />}</small>}</div>
       {!compact && (
         <div className="row-actions">
           {!task.done && <button className="icon-btn" title="Pasar al día siguiente" aria-label={`Pasar «${task.title}» al día siguiente`} onClick={() => update((s) => { const t = s.tasks.find((x) => x.id === task.id); if (t) t.date = addDays(t.date, 1); })}><ArrowRight /></button>}
-          <button className="icon-btn" title="Borrar" aria-label={`Borrar «${task.title}»`} onClick={() => update((s) => { s.tasks = s.tasks.filter((x) => x.id !== task.id); })}><Trash2 /></button>
+          <button className="icon-btn" title="Borrar" aria-label={`Borrar «${task.title}»`} onClick={remove}><Trash2 /></button>
         </div>
       )}
     </li>
@@ -63,7 +95,7 @@ export function AddTask({ date, full }: { date: string; full?: boolean }) {
     const f = new FormData(e.currentTarget);
     const t = title.trim();
     if (!t) return;
-    update((s) => { s.tasks.push({ id: uid(), date, title: t, done: false, time: String(f.get('time') ?? '') || undefined, area: (String(f.get('area') ?? '') || undefined) as Area | undefined }); });
+    update((s) => addTask(s, { date, title: t, time: String(f.get('time') ?? ''), area: (String(f.get('area') ?? '') || undefined) as Area | undefined }));
     setTitle('');
   };
   return (

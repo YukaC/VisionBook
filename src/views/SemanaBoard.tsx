@@ -1,16 +1,19 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
 import { DAYS, addDays, dayNumber, monthName, today, weekOf } from '../lib/dates.ts';
 import { routinesOn, tasksOn, toggleIn, uid } from '../lib/model.ts';
+import { useExit } from '../lib/presence.tsx';
 import { useStore } from '../lib/store.tsx';
-import { RoutineRow, TaskRow } from './parts.tsx';
+import { RoutineRow, SectionMark, TaskRow } from './parts.tsx';
 
-export function Semana() {
+/** Tablero semanal controlado: el pager es el único control de semana y el encabezado de cada día vuelve a Día. */
+export function WeekBoard({ date, onDate, onPickDay }: { date: string; onDate: (d: string) => void; onPickDay: (d: string) => void }) {
   const { state, update } = useStore();
-  const [date, setDate] = useState(today);
   const [title, setTitle] = useState('');
   const [days, setDays] = useState<number[]>([5]);
   const week = weekOf(date);
+  const rows = useRef(new Map<string, HTMLLIElement>());
+  const exit = useExit();
   const [a, b] = [week[0], week[6]];
   const range = monthName(a) === monthName(b) ? `${dayNumber(a)} al ${dayNumber(b)} de ${monthName(b)}` : `${dayNumber(a)} de ${monthName(a)} al ${dayNumber(b)} de ${monthName(b)}`;
   const add = (e: FormEvent) => {
@@ -21,8 +24,8 @@ export function Semana() {
   };
   return (
     <>
-      <header className="view-head row-head"><div><h1>Tu semana</h1><p>{range}</p></div>
-        <div className="pager"><button className="icon-btn" aria-label="Semana anterior" onClick={() => setDate(addDays(date, -7))}><ChevronLeft /></button><button className="btn ghost small" onClick={() => setDate(today())}>Esta semana</button><button className="icon-btn" aria-label="Semana siguiente" onClick={() => setDate(addDays(date, 7))}><ChevronRight /></button></div>
+      <header className="view-head row-head week-head"><div><SectionMark id="hoy" /><h2>Tu semana</h2><p>{range}</p></div>
+        <div className="pager"><button className="icon-btn" aria-label="Semana anterior" onClick={() => onDate(addDays(date, -7))}><ChevronLeft /></button><button className="btn ghost small" onClick={() => onDate(today())}>Esta semana</button><button className="icon-btn" aria-label="Semana siguiente" onClick={() => onDate(addDays(date, 7))}><ChevronRight /></button></div>
       </header>
       <ol className="week">
         {week.map((d, i) => {
@@ -30,7 +33,7 @@ export function Semana() {
           const routines = routinesOn(state, d);
           return (
             <li key={d} data-now={d === today() ? '' : undefined}>
-              <h2><span>{DAYS[i]}</span>{dayNumber(d)}</h2>
+              <h2><button type="button" className="week-day" onClick={() => onPickDay(d)} aria-label={`${DAYS[i]} ${dayNumber(d)}: ver en Día`} title="Ver en Día"><span>{DAYS[i]}</span>{dayNumber(d)}</button></h2>
               {tasks.length + routines.length ? <ul className="rows">{tasks.map((t) => <TaskRow key={t.id} task={t} compact />)}{routines.map((r) => <RoutineRow key={r.id} routine={r} date={d} />)}</ul> : <p className="empty">Libre</p>}
             </li>
           );
@@ -39,7 +42,7 @@ export function Semana() {
       <section className="panel routines">
         <h2>Rutinas de la casa</h2>
         <p className="soft">Elegí los días y aparecen solas todas las semanas.</p>
-        {state.routines.length > 0 && <ul className="rows">{state.routines.map((r) => <li className="row" key={r.id}><div className="row-text"><span>{r.title}</span><small>{r.days.map((d) => DAYS[d]).join(', ')}</small></div><button className="icon-btn" aria-label={`Borrar «${r.title}»`} onClick={() => update((s) => { s.routines = s.routines.filter((x) => x.id !== r.id); })}><Trash2 /></button></li>)}</ul>}
+        {state.routines.length > 0 && <ul className="rows">{state.routines.map((r) => <li className="row" key={r.id} ref={(el) => { if (el) rows.current.set(r.id, el); else rows.current.delete(r.id); }}><div className="row-text"><span>{r.title}</span><small>{r.days.map((d) => DAYS[d]).join(', ')}</small></div><button className="icon-btn" aria-label={`Borrar «${r.title}»`} onClick={() => exit(rows.current.get(r.id) ?? null, () => update((s) => { s.routines = s.routines.filter((x) => x.id !== r.id); }))}><Trash2 /></button></li>)}</ul>}
         <form className="routine-form" onSubmit={add}>
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Por ejemplo, regar las plantas" aria-label="Nueva rutina" maxLength={80} />
           <div className="daypick" role="group" aria-label="Días">{DAYS.map((d, i) => <button type="button" key={d} aria-pressed={days.includes(i)} aria-label={d} onClick={() => setDays((v) => { const n = [...v]; toggleIn(n, i); return n; })}>{d[0]}</button>)}</div>

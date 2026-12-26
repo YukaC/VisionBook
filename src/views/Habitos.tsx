@@ -1,16 +1,19 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Leaf, Plus, Trash2 } from 'lucide-react';
 import { DAYS, longDate, today, weekOf } from '../lib/dates.ts';
-import { AREAS, AREA_IDS, habitProgress, toggleIn, uid, type Area } from '../lib/model.ts';
+import { AREAS, AREA_IDS, addHabit, habitProgress, toggleIn, type Area } from '../lib/model.ts';
+import { pop, useExit } from '../lib/presence.tsx';
 import { useStore } from '../lib/store.tsx';
 import { Bar, Dialog, Plant } from '../ui.tsx';
-import { AreaSelect } from './parts.tsx';
+import { AreaSelect, SectionMark } from './parts.tsx';
 
 export function Habitos() {
   const { state, update } = useStore();
   const [open, setOpen] = useState(false);
   const [target, setTarget] = useState(3);
   const [doomed, setDoomed] = useState<string | null>(null);
+  const rows = useRef(new Map<string, HTMLLIElement>());
+  const exit = useExit();
   const now = today();
   const week = weekOf(now);
   const all = habitProgress(state.habits, now);
@@ -22,12 +25,12 @@ export function Habitos() {
     const f = new FormData(e.currentTarget);
     const title = String(f.get('title')).trim();
     if (!title) return;
-    update((s) => { s.habits.push({ id: uid(), title, area: f.get('area') as Area, target, marks: [] }); });
+    update((s) => addHabit(s, { title, area: f.get('area') as Area, target }));
     setOpen(false);
   };
   return (
     <>
-      <header className="view-head row-head"><div><h1>Mis hábitos</h1><p>Pocos y sostenidos. Con tres alcanza para arrancar.</p></div><button className="btn small" onClick={() => setOpen(true)}><Plus />Nuevo hábito</button></header>
+      <header className="view-head row-head"><div><SectionMark id="habitos" /><h1>Mis hábitos</h1><p>Pocos y sostenidos. Con tres alcanza para arrancar.</p></div><button className="btn small" onClick={() => setOpen(true)}><Plus />Nuevo hábito</button></header>
       {state.habits.length === 0 ? (
         <section className="panel blank"><Plant value={0} label="Una maceta con un brote" /><h2>Plantá el primero</h2><p>Cada marca hace crecer la planta de tu semana.</p><button className="btn" onClick={() => setOpen(true)}>Sumar un hábito</button></section>
       ) : (
@@ -38,9 +41,9 @@ export function Habitos() {
               {state.habits.map((h) => {
                 const n = h.marks.filter((m) => week.includes(m)).length;
                 return (
-                  <li key={h.id} data-area={h.area}>
+                  <li key={h.id} data-area={h.area} ref={(el) => { if (el) rows.current.set(h.id, el); else rows.current.delete(h.id); }}>
                     <div className="habit-top"><b>{h.title}</b><span>{n} de {h.target}</span><button className="icon-btn" aria-label={`Borrar «${h.title}»`} onClick={() => setDoomed(h.id)}><Trash2 /></button></div>
-                    <div className="leaves">{week.map((d, i) => <button key={d} disabled={d > now} aria-pressed={h.marks.includes(d)} aria-label={`${h.title}, ${longDate(d)}`} onClick={() => update((s) => { const x = s.habits.find((y) => y.id === h.id); if (x) toggleIn(x.marks, d); })}><Leaf /><span>{DAYS[i]}</span></button>)}</div>
+                    <div className="leaves">{week.map((d, i) => <button key={d} disabled={d > now} aria-pressed={h.marks.includes(d)} aria-label={`${h.title}, ${longDate(d)}`} onClick={(e) => { const on = !h.marks.includes(d); pop(e.currentTarget.querySelector('svg'), on ? 1.12 : 1); update((s) => { const x = s.habits.find((y) => y.id === h.id); if (x) toggleIn(x.marks, d); }); }}><Leaf /><span>{DAYS[i]}</span></button>)}</div>
                   </li>
                 );
               })}
@@ -62,7 +65,7 @@ export function Habitos() {
           </form>
         </Dialog>
       )}
-      {gone && <Dialog title="¿Borrar este hábito?" onClose={() => setDoomed(null)}><p>Se borran «{gone.title}» y todas sus marcas.</p><div className="dialog-actions"><button className="btn ghost" onClick={() => setDoomed(null)}>Dejarlo</button><button className="btn" onClick={() => { setDoomed(null); update((s) => { s.habits = s.habits.filter((h) => h.id !== gone.id); }); }}>Borrar hábito</button></div></Dialog>}
+      {gone && <Dialog title="¿Borrar este hábito?" onClose={() => setDoomed(null)}><p>Se borran «{gone.title}» y todas sus marcas.</p><div className="dialog-actions"><button className="btn ghost" onClick={() => setDoomed(null)}>Dejarlo</button><button className="btn" onClick={() => { const id = gone.id; setDoomed(null); exit(rows.current.get(id) ?? null, () => update((s) => { s.habits = s.habits.filter((h) => h.id !== id); })); }}>Borrar hábito</button></div></Dialog>}
     </>
   );
 }
