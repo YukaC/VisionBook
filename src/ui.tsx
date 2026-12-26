@@ -11,39 +11,72 @@ import { afterCommit } from './lib/presence.tsx';
 
 export const Logo = () => (
   <span className="logo">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /><path d="M16 19C8 20 3 15 3 7c8-1 13 4 13 12Z" fill="var(--coral)" /><path d="M16 15c0-7 5-12 13-12 1 8-5 13-13 12Z" fill="var(--manteca)" /><path d="M9 29h14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M16 28.5V14M8.5 29q7.5-3 15 0" fill="none" strokeWidth="2.2" /><path d="M16 20C8 21 2.5 15.5 2.8 7.2 10.8 6.2 16 11.5 16 20Z" fill="var(--coral)" /><path d="M16 15.5c0-7.5 5-12.8 13-12.8 1 8.3-5 13.8-13 12.8Z" fill="var(--manteca)" /><path d="M13.5 16.8 7.5 11M18.5 13l6-5.8" fill="none" strokeWidth="1.2" /></g></svg>
     VisionBook
   </span>
+);
+
+const PETALS = [0, 45, 90, 135, 180, 225, 270, 315];
+/** Margarita con dos vueltas de pétalos, como las del pie de la portada. */
+const Daisy = ({ r }: { r: number }) => (
+  <g className="daisy" transform={`scale(${r / 20})`}>
+    {PETALS.map((a) => <ellipse key={a} className="back" cy="-11" rx="5" ry="9.5" transform={`rotate(${a + 22.5})`} />)}
+    {PETALS.map((a) => <ellipse key={a} cy="-10.5" rx="4.8" ry="8.8" transform={`rotate(${a})`} />)}
+    <circle r="6" />
+    {[0, 72, 144, 216, 288].map((a) => <circle key={a} className="seed" cy="-3" r="1" transform={`rotate(${a})`} />)}
+  </g>
 );
 
 /** La planta crece con el avance (0 a 1) y florece al llegar. */
 export function Plant({ value, label }: { value: number; label: string }) {
   const v = Math.max(0, Math.min(1, value));
-  const top = 124 - 88 * (0.12 + v * 0.88);
+  const top = 122 - 88 * (0.12 + v * 0.88);
   const pairs = [0.12, 0.36, 0.6, 0.84];
+  const stem = `M80 126Q${80 + 5 * v} ${(126 + top) / 2} 80 ${top}`;
   return (
     <svg className="plant" viewBox="0 0 160 176" role="img" aria-label={label}>
-      <ellipse cx="80" cy="168" rx="46" ry="5" fill="var(--sombra)" />
-      <path d={`M80 126Q${80 + 5 * v} ${(126 + top) / 2} 80 ${top}`} fill="none" stroke="var(--hoja)" strokeWidth="4" strokeLinecap="round" />
+      <ellipse cx="80" cy="169" rx="48" ry="5" fill="var(--sombra)" />
+      <path className="stem-edge" d={stem} /><path className="stem" d={stem} />
       {pairs.map((p, i) => {
-        const y = 124 - 88 * (0.12 + p * 0.8);
-        const s = v >= p ? 1 - i * 0.14 : 0;
+        // Antes del primer avance asoma un brote chico en la punta del tallo.
+        const y = v >= p || i ? 122 - 88 * (0.12 + p * 0.8) : top;
+        const s = v >= p ? 1 - i * 0.14 : i ? 0 : 0.5;
         return (
           <g key={p} className="leafpair" style={{ transform: `translate(80px, ${y}px) scale(${s})` }}>
-            <path d="M0 0c-18 3-33-7-36-24C-17-26-2-17 0 0Z" fill="var(--hoja)" />
-            <path d="M0 0c18 3 33-7 36-24C17-26 2-17 0 0Z" fill="var(--hoja-clara)" />
+            <path className="leaf alt" d="M0 0C-20 4-35-6-38-25-18-28-2-18 0 0Z" /><path className="rib alt" d="M-7-5Q-18-11-27-18" />
+            <path className="leaf" d="M0 0C20 4 35-6 38-25 18-28 2-18 0 0Z" /><path className="rib" d="M7-5Q18-11 27-18" />
           </g>
         );
       })}
-      <g className="leafpair" style={{ transform: `translate(80px, ${top}px) scale(${v >= 1 ? 1 : 0})` }}>
-        {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cy="-13" rx="8.5" ry="13" fill="var(--coral)" transform={`rotate(${a})`} />)}
-        <circle r="7" fill="var(--manteca)" />
-      </g>
-      <path d="M48 126h64l-8 40H56Z" fill="var(--fram)" />
-      <path d="M43 119h74v13H43z" fill="var(--coral)" />
+      <g className="leafpair" style={{ transform: `translate(80px, ${top}px) scale(${v >= 1 ? 1 : 0})` }}><Daisy r={25} /></g>
+      <path className="pot" d="M47 128h66l-8 40H55Z" /><path className="pot-shade" d="M97 129h14.800l-7.6 38H92Z" />
+      <path className="pot-wave" d="M55 148q6.250-7 12.5 0t12.5 0 12.5 0 12.5 0" />
+      <path className="pot-line" d="M47 128h66l-8 40H55Z" />
+      <rect className="rim" x="41" y="117" width="78" height="15" rx="2.5" />
     </svg>
   );
 }
+
+const MOUTHS = ['M13 24.5q5-4.5 10 0', 'M14 23.500q4-2 8 0', 'M14 22.500h8', 'M13 21q5 5 10 0', 'M12.5 20.500q5.5 1 11 0-1 6-5.5 6t-5.5-6Z'];
+/** Cara de cada ánimo (0 a 4) en el centro de una flor. */
+export const MoodFace = ({ mood }: { mood: number }) => (
+  <svg viewBox="0 0 36 36" data-mood={mood} aria-hidden="true">
+    {Array.from({ length: 10 }, (_, i) => <ellipse key={i} className="petal" cx="18" cy="5.5" rx="4.6" ry="4.7" transform={`rotate(${i * 36} 18 18)`} />)}
+    <circle className="face" cx="18" cy="18" r="12.2" />
+    <circle className="cheek" cx="10.8" cy="20.5" r="1.9" /><circle className="cheek" cx="25.2" cy="20.5" r="1.9" />
+    <path className="eyes" d={mood === 4 ? 'M12 16q1.8-2.5 3.6 0M20.4 16q1.8-2.5 3.6 0' : 'M13.8 14.800v1.800M22.2 14.800v1.8'} />
+    {mood === 0 && <path className="brow" d="M11.5 12.500l3.5-1.200M24.5 12.5 21 11.3" />}
+    <path className="mouth" d={MOUTHS[mood]} />
+  </svg>
+);
+
+/** Vaso de agua; se llena con CSS cuando lleva `data-on`. */
+export const Glass = ({ on }: { on: boolean }) => (
+  <svg className="vaso" viewBox="0 0 24 28" data-on={on ? '' : undefined} aria-hidden="true">
+    <path className="vidrio" d="M3.5 3h17l-2.3 22H5.800Z" /><path className="liquido" d="M4.3 10.500q3.850-2.6 7.7 0t7.7 0L18.2 25H5.800Z" />
+    <path className="brillo" d="M7.7 14.500l.6 6" /><path className="borde" d="M3.5 3h17l-2.3 22H5.800Z" />
+  </svg>
+);
 
 export const Art = ({ name }: { name: string }) => <img src={artUrl(name)} alt={ART[name]?.name ?? ''} draggable={false} />;
 

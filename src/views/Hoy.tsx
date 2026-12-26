@@ -6,7 +6,7 @@ import type { HoyMode } from '../lib/nav.ts';
 import { POMODORO_MODES, durationOf, formatClock, nextMode, type PomodoroMode } from '../lib/pomodoro.ts';
 import { pop } from '../lib/presence.tsx';
 import { useStore } from '../lib/store.tsx';
-import { AreaTag, Bar, Board, Plant } from '../ui.tsx';
+import { AreaTag, Bar, Board, Glass, MoodFace, Plant } from '../ui.tsx';
 import { AddTask, PanelChip, RoutineRow, SectionMark, TaskRow, WeekStrip } from './parts.tsx';
 import { WeekBoard } from './SemanaBoard.tsx';
 
@@ -83,7 +83,6 @@ function Pomodoro() {
 }
 
 const MOODS = ['Mal', 'Flojo', 'Tranqui', 'Bien', 'Genial'];
-const mouths = ['M9 21q7-7 14 0', 'M10 20q6-3 12 0', 'M10 19h12', 'M10 18q6 5 12 0', 'M9 17q7 10 14 0Z'];
 
 export function Hoy({ mode = 'dia' }: { mode?: HoyMode }) {
   const { state, update } = useStore();
@@ -139,13 +138,13 @@ export function Hoy({ mode = 'dia' }: { mode?: HoyMode }) {
           <div className="quick-row">
             <section className="panel">
               <h2><PanelChip icon={Smile} />¿Cómo venís?</h2>
-              <div className="moods">{MOODS.map((m, i) => <button key={m} aria-pressed={day.mood === i + 1} onClick={(e) => { const on = day.mood !== i + 1; pop(e.currentTarget.querySelector('svg'), on ? 1.12 : 1); patch({ mood: on ? i + 1 : undefined }); }}><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" /><path d="M11 11v3M21 11v3" /><path d={mouths[i]} /></svg>{m}</button>)}</div>
+              <div className="moods">{MOODS.map((m, i) => <button key={m} aria-pressed={day.mood === i + 1} onClick={(e) => { const on = day.mood !== i + 1; pop(e.currentTarget.querySelector('svg'), on ? 1.12 : 1); patch({ mood: on ? i + 1 : undefined }); }}><MoodFace mood={i} />{m}</button>)}</div>
             </section>
             <section className="panel">
               <div className="panel-head"><h2><PanelChip icon={Droplet} />Agua</h2><span>{water} de 8 vasos</span></div>
               <div className="water">
                 <button className="icon-btn" aria-label="Un vaso menos" disabled={!water} onClick={() => { const next = water - 1; patch({ water: next }); pop(drops.current?.querySelectorAll('svg')[next] ?? null, 1); }}><Minus /></button>
-                <div aria-hidden="true" ref={drops}>{Array.from({ length: 8 }, (_, i) => <Droplet key={i} data-on={i < water ? '' : undefined} />)}</div>
+                <div aria-hidden="true" ref={drops}>{Array.from({ length: 8 }, (_, i) => <Glass key={i} on={i < water} />)}</div>
                 <button className="icon-btn" aria-label="Un vaso más" disabled={water >= 12} onClick={() => { const next = water + 1; patch({ water: next }); pop(drops.current?.querySelectorAll('svg')[next - 1] ?? null, 1.1); }}><Plus /></button>
               </div>
             </section>

@@ -1105,3 +1105,38 @@ button, summary, .btn, .icon-btn, .avatar, .dock, .dock a, .appbar, .fab, .nav-p
 @keyframes dusk-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
 @media (max-width: 767px) { .sprout.wide { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sun-rays, .sprout { animation: none; } }
+
+/* ==========================================================================
+   Ilustraciones de la app con el trazo del pie de la portada: contorno, dos
+   tonos por color y nervaduras. Todo sale de los tokens, así sigue al tema.
+   ========================================================================== */
+.plant :is(.leaf, .pot-line, .rim, .daisy ellipse, .daisy circle) { stroke: var(--trazo); stroke-width: 2.4; stroke-linejoin: round; }
+.plant .stem-edge { fill: none; stroke: var(--trazo); stroke-width: 7.6; stroke-linecap: round; }
+.plant .stem { fill: none; stroke: var(--hoja-clara); stroke-width: 3.4; stroke-linecap: round; }
+.plant .leaf { fill: var(--hoja-clara); } .plant .leaf.alt { fill: var(--hoja); }
+.plant .rib { fill: none; stroke: var(--hoja); stroke-width: 1.7; stroke-linecap: round; } .plant .rib.alt { stroke: color-mix(in srgb, var(--hoja) 70%, var(--sobre-manteca)); }
+.plant .pot { fill: var(--fram); } .plant .pot-shade { fill: color-mix(in srgb, var(--fram) 78%, var(--sobre-manteca)); }
+.plant .pot-line { fill: none; } .plant .pot-wave { fill: none; stroke: var(--manteca); stroke-width: 2.8; stroke-linecap: round; }
+.plant .rim { fill: var(--coral); }
+.plant .daisy ellipse { fill: #fff8f5; } .plant .daisy .back { fill: color-mix(in srgb, #fff8f5 62%, var(--coral)); } .plant .daisy circle { fill: var(--manteca); }
+.plant .daisy .seed { fill: var(--sobre-manteca); stroke: none; }
+
+.moods svg { fill: none; stroke: var(--trazo); stroke-width: 1.5; stroke-linejoin: round; --flor: var(--manteca); overflow: visible; }
+.moods [aria-pressed='true'] svg { fill: none; stroke: var(--trazo); }
+.moods [data-mood='0'] { --flor: var(--agua); } .moods [data-mood='1'] { --flor: var(--hoja-clara); } .moods [data-mood='2'] { --flor: #fff8f5; } .moods [data-mood='4'] { --flor: var(--coral); }
+.moods .petal { fill: color-mix(in srgb, var(--flor) 38%, var(--panel)); transition: fill var(--t-base) ease; }
+.moods .face { fill: color-mix(in srgb, var(--manteca) 22%, var(--panel)); transition: fill var(--t-base) ease; }
+.moods .cheek { fill: var(--coral); stroke: none; opacity: .5; }
+.moods :is(.eyes, .mouth, .brow) { stroke: var(--tinta); } .moods .eyes { stroke-width: 2.2; } .moods [data-mood='4'] .eyes { stroke-width: 1.6; }
+.moods [data-mood='4'] .mouth { fill: var(--fram); }
+.moods [aria-pressed='true'] .petal { fill: var(--flor); } .moods [aria-pressed='true'] .face { fill: var(--manteca); }
+.moods [aria-pressed='true'] :is(.eyes, .mouth, .brow) { stroke: var(--sobre-manteca); }
+.quick-row .moods svg { width: clamp(24px, calc(var(--u) * 3.9), 36px); height: clamp(24px, calc(var(--u) * 3.9), 36px); }
+
+.water .vaso { width: auto; height: clamp(22px, calc(var(--u) * 3.1), 29px); fill: none; stroke-linejoin: round; stroke-linecap: round; transition: transform var(--t-base) var(--ease-pop); }
+.vaso .vidrio { fill: color-mix(in srgb, var(--agua) 14%, var(--panel)); } .vaso .borde { stroke: var(--trazo); stroke-width: 1.8; }
+.vaso .liquido { fill: var(--agua); stroke: var(--agua-tinta); stroke-width: 1.2; opacity: 0; transition: opacity var(--t-base) ease; }
+.vaso .brillo { stroke: #fff8f5; stroke-width: 1.7; opacity: 0; }
+.water .vaso[data-on] { fill: none; } .vaso[data-on] :is(.liquido, .brillo) { opacity: 1; }
+/* Hojitas de los hábitos: las marcadas llevan el mismo contorno. */
+.leaves [aria-pressed='true'] svg { stroke: var(--trazo); stroke-width: 1.7; }
