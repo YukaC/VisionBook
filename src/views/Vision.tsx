@@ -73,7 +73,7 @@ export function Vision() {
   async function download() {
     setBusy(true);
     try {
-      await saveFile(await renderBoard(cells, format, backend.photoUrl), `almacigo-${board}-${format}.png`);
+      await saveFile(await renderBoard(cells, format, backend.photoUrl), `visionbook-${board}-${format}.png`);
       say('Listo, tu tablero ya está descargado.');
     } catch (e) {
       say((e as Error).message);

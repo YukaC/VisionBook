@@ -1,4 +1,4 @@
-# Almácigo
+# VisionBook
 
 Vision board, metas, hábitos y diario de 2027 en un solo lugar. Proyecto universitario de código abierto, sin pagos ni publicidad.
 
@@ -29,7 +29,7 @@ npm start          # sirve la web y la API en el puerto 8787
 | Variable | Uso | Por defecto |
 | --- | --- | --- |
 | `PORT` | Puerto del servidor | `8787` |
-| `DB_PATH` | Archivo SQLite con cuentas, planes y fotos | `data/almacigo.db` |
+| `DB_PATH` | Archivo SQLite con cuentas, planes y fotos | `data/visionbook.db` |
 | `COOKIE_INSECURE` | `1` para probar `npm start` en localhost sin HTTPS | sin definir |
 
 El hosting tiene que conservar el archivo de `DB_PATH` entre reinicios. Las plataformas serverless no sirven sin cambiar la base de datos.

@@ -7,7 +7,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { createMiddleware } from 'hono/factory';
 
 const derive = promisify(scrypt) as (pw: string, salt: Buffer, len: number) => Promise<Buffer>;
-const COOKIE = 'almacigo_sesion';
+const COOKIE = 'visionbook_sesion';
 const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_IMAGES = 80;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -73,7 +73,7 @@ export function createApp(db: DatabaseSync, opts: { secureCookies?: boolean; max
 
   app.use('/api/*', async (c, next) => {
     // Las escrituras exigen un encabezado propio: otro sitio no puede mandarlo sin permiso de CORS.
-    if (c.req.method !== 'GET' && c.req.header('x-almacigo') !== '1') return c.json({ error: 'Pedido inválido.' }, 403);
+    if (c.req.method !== 'GET' && c.req.header('x-visionbook') !== '1') return c.json({ error: 'Pedido inválido.' }, 403);
     await next();
     c.header('Cache-Control', 'no-store');
     c.header('X-Content-Type-Options', 'nosniff');

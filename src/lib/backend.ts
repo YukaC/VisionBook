@@ -28,7 +28,7 @@ async function api<T>(method: string, path: string, body?: unknown, keepalive = 
   const raw = body instanceof Blob;
   const res = await fetch(`/api${path}`, {
     method, keepalive,
-    headers: { 'x-almacigo': '1', ...(body && !raw ? { 'content-type': 'application/json' } : {}) },
+    headers: { 'x-visionbook': '1', ...(body && !raw ? { 'content-type': 'application/json' } : {}) },
     body: raw ? body : body ? JSON.stringify(body) : undefined,
   }).catch(() => {
     throw new ApiError('No hay conexión con el servidor. Revisá internet y probá de nuevo.', 0);
@@ -60,11 +60,11 @@ function browser(): Backend {
   type Account = User & { salt: string; hash: string; state: State | null; version: number; photos: Record<string, string> };
   let mem: { current: string | null; accounts: Record<string, Account> } = { current: null, accounts: {} };
   try {
-    mem = JSON.parse(localStorage.getItem('almacigo-demo') ?? '') ?? mem;
+    mem = JSON.parse(localStorage.getItem('visionbook-demo') ?? localStorage.getItem('almacigo-demo') ?? '') ?? mem;
   } catch { /* sin datos previos o sin permiso */ }
   const persist = () => {
     try {
-      localStorage.setItem('almacigo-demo', JSON.stringify(mem));
+      localStorage.setItem('visionbook-demo', JSON.stringify(mem));
     } catch { /* sigue en memoria */ }
   };
   const digest = async (salt: string, pw: string) => {

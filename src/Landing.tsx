@@ -83,7 +83,7 @@ export function Landing({ user }: { user: User | null }) {
   return (
     <PreviewProvider state={sample}>
       <div className="landing">
-        <header className="top wrap"><a href="#portada" aria-label="Almácigo, inicio"><Logo /></a><a className="btn ghost small" href={user ? '#app' : '#ingresar'}>{user ? 'Abrir mi plan' : 'Ingresar'}</a></header>
+        <header className="top wrap"><a href="#portada" aria-label="VisionBook, inicio"><Logo /></a><a className="btn ghost small" href={user ? '#app' : '#ingresar'}>{user ? 'Abrir mi plan' : 'Ingresar'}</a></header>
         <main>
           <section className="hero wrap">
             <div className="hero-copy">

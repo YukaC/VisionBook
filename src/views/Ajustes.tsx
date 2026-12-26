@@ -16,7 +16,7 @@ export function Ajustes({ onLeave }: { onLeave: () => void }) {
   const field = (k: 'name' | 'word' | 'phrase') => ({ value: profile[k], onChange: (e: { target: { value: string } }) => update((s) => { s.profile[k] = e.target.value; }) });
   const exportAll = () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    saveFile(blob, 'almacigo-mis-datos.json').catch((e: Error) => say(e.message));
+    saveFile(blob, 'visionbook-mis-datos.json').catch((e: Error) => say(e.message));
   };
   const leave = async () => {
     try {

@@ -8,7 +8,7 @@ import { AREAS, type Area, type Cell } from './lib/model.ts';
 export const Logo = () => (
   <span className="logo">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /><path d="M16 19C8 20 3 15 3 7c8-1 13 4 13 12Z" fill="var(--coral)" /><path d="M16 15c0-7 5-12 13-12 1 8-5 13-13 12Z" fill="var(--manteca)" /><path d="M9 29h14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
-    Almácigo
+    VisionBook
   </span>
 );
 

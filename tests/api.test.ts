@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createApp } from '../server/app.ts';
 import { openDb } from '../server/db.ts';
 
-const H = { 'content-type': 'application/json', 'x-almacigo': '1' };
+const H = { 'content-type': 'application/json', 'x-visionbook': '1' };
 const setup = (maxAttempts?: number) => {
   const app = createApp(openDb(':memory:'), { maxAttempts });
   const call = (method: string, path: string, body?: unknown, cookie = '') =>
@@ -62,7 +62,7 @@ describe('datos', () => {
     const { app, call, register } = setup();
     const a = await register('a@b.co');
     const b = await register('b@b.co');
-    const put = (body: BodyInit) => app.request('/api/images/foto-0001', { method: 'PUT', headers: { 'x-almacigo': '1', cookie: a }, body });
+    const put = (body: BodyInit) => app.request('/api/images/foto-0001', { method: 'PUT', headers: { 'x-visionbook': '1', cookie: a }, body });
     expect((await put('<script>')).status).toBe(415);
     expect((await put(new Uint8Array([0xff, 0xd8, 0xff, 0]))).status).toBe(201);
     expect((await call('GET', '/api/images/foto-0001', undefined, a)).headers.get('content-type')).toBe('image/jpeg');

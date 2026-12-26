@@ -1,5 +1,5 @@
 {
-  "name": "Almácigo", "short_name": "Almácigo", "lang": "es-AR", "start_url": "/#app", "display": "standalone",
+  "name": "VisionBook", "short_name": "VisionBook", "lang": "es-AR", "start_url": "/#app", "display": "standalone",
   "background_color": "#fbf1f2", "theme_color": "#fbf1f2",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
