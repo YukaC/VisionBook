@@ -6,7 +6,7 @@ import type { HoyMode } from '../lib/nav.ts';
 import { POMODORO_MODES, durationOf, formatClock, nextMode, type PomodoroMode } from '../lib/pomodoro.ts';
 import { pop } from '../lib/presence.tsx';
 import { useStore } from '../lib/store.tsx';
-import { AreaTag, Bar, Board, Glass, MoodFace, Plant } from '../ui.tsx';
+import { AreaTag, Bar, Board, Drop, MoodFace, Plant } from '../ui.tsx';
 import { AddTask, PanelChip, RoutineRow, SectionMark, TaskRow, WeekStrip } from './parts.tsx';
 import { WeekBoard } from './SemanaBoard.tsx';
 
@@ -144,7 +144,7 @@ export function Hoy({ mode = 'dia' }: { mode?: HoyMode }) {
               <div className="panel-head"><h2><PanelChip icon={Droplet} />Agua</h2><span>{water} de 8 vasos</span></div>
               <div className="water">
                 <button className="icon-btn" aria-label="Un vaso menos" disabled={!water} onClick={() => { const next = water - 1; patch({ water: next }); pop(drops.current?.querySelectorAll('svg')[next] ?? null, 1); }}><Minus /></button>
-                <div aria-hidden="true" ref={drops}>{Array.from({ length: 8 }, (_, i) => <Glass key={i} on={i < water} />)}</div>
+                <div aria-hidden="true" ref={drops}>{Array.from({ length: 8 }, (_, i) => <Drop key={i} on={i < water} />)}</div>
                 <button className="icon-btn" aria-label="Un vaso más" disabled={water >= 12} onClick={() => { const next = water + 1; patch({ water: next }); pop(drops.current?.querySelectorAll('svg')[next - 1] ?? null, 1.1); }}><Plus /></button>
               </div>
             </section>

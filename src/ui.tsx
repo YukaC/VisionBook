@@ -57,24 +57,21 @@ export function Plant({ value, label }: { value: number; label: string }) {
   );
 }
 
-const MOUTHS = ['M13 24.5q5-4.5 10 0', 'M14 23.500q4-2 8 0', 'M14 22.500h8', 'M13 21q5 5 10 0', 'M12.5 20.500q5.5 1 11 0-1 6-5.5 6t-5.5-6Z'];
-/** Cara de cada ánimo (0 a 4) en el centro de una flor. */
+const MOUTHS = ['M10.5 22q5.5-5.5 11 0', 'M11.5 21q4.5-2.5 9 0', 'M11.5 20.500h9', 'M10.5 19q5.5 5.5 11 0', 'M9.5 18.300q6.5 1.2 13 0-1 7-6.5 7t-6.5-7Z'];
+/** Carita de cada ánimo (0 a 4). */
 export const MoodFace = ({ mood }: { mood: number }) => (
-  <svg viewBox="0 0 36 36" data-mood={mood} aria-hidden="true">
-    {Array.from({ length: 10 }, (_, i) => <ellipse key={i} className="petal" cx="18" cy="5.5" rx="4.6" ry="4.7" transform={`rotate(${i * 36} 18 18)`} />)}
-    <circle className="face" cx="18" cy="18" r="12.2" />
-    <circle className="cheek" cx="10.8" cy="20.5" r="1.9" /><circle className="cheek" cx="25.2" cy="20.5" r="1.9" />
-    <path className="eyes" d={mood === 4 ? 'M12 16q1.8-2.5 3.6 0M20.4 16q1.8-2.5 3.6 0' : 'M13.8 14.800v1.800M22.2 14.800v1.8'} />
-    {mood === 0 && <path className="brow" d="M11.5 12.500l3.5-1.200M24.5 12.5 21 11.3" />}
+  <svg viewBox="0 0 32 32" data-mood={mood} aria-hidden="true">
+    <circle className="face" cx="16" cy="16" r="14" />
+    <circle className="cheek" cx="8" cy="18.5" r="2.2" /><circle className="cheek" cx="24" cy="18.5" r="2.2" />
+    <path className="eyes" d={mood === 4 ? 'M9 13.500q2-3 4 0M19 13.500q2-3 4 0' : 'M11 11.500v2.500M21 11.500v2.5'} />
     <path className="mouth" d={MOUTHS[mood]} />
   </svg>
 );
 
-/** Vaso de agua; se llena con CSS cuando lleva `data-on`. */
-export const Glass = ({ on }: { on: boolean }) => (
-  <svg className="vaso" viewBox="0 0 24 28" data-on={on ? '' : undefined} aria-hidden="true">
-    <path className="vidrio" d="M3.5 3h17l-2.3 22H5.800Z" /><path className="liquido" d="M4.3 10.500q3.850-2.6 7.7 0t7.7 0L18.2 25H5.800Z" />
-    <path className="brillo" d="M7.7 14.500l.6 6" /><path className="borde" d="M3.5 3h17l-2.3 22H5.800Z" />
+/** Gota de agua; se llena con CSS cuando lleva `data-on`. */
+export const Drop = ({ on }: { on: boolean }) => (
+  <svg className="gota" viewBox="0 0 24 28" data-on={on ? '' : undefined} aria-hidden="true">
+    <path className="cuerpo" d="M12 2.500C15.5 8 20.5 12.5 20.5 17.800a8.5 8.3 0 0 1-17 0C3.5 12.5 8.5 8 12 2.500Z" /><path className="brillo" d="M7.3 17.500q.2 4 3.7 5" />
   </svg>
 );
 
