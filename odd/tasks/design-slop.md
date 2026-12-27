@@ -13,6 +13,9 @@ Fix the 16 listed design-slop problems in VisionBook, touching nothing else; rep
 - T4 (S2: 6,7,9,13) Landing: closing strip, FAQ, section shapes, card grids — inline — done
 - T5 (S2) Verify: typecheck, tests, build — inline — done
 
+- T6 (S1,S2) Integrate with origin/main on branch design-slop-merge: merge design-slop into origin/main, resolve conflicts keeping slop-fixes AND upstream features — worker — commit: pending
+
 ## Log
 L1: En mi web hay 16 problemas de diseño. Arréglalos uno por uno, sin tocar nada más, y al final dime qué cambiaste en cada uno. (items verbatim in S2)
 L2: Evidence: tsc clean, vitest 81/81, vite build ok. Not checked: visual browser pass; slop_score MCP unavailable.
+L3: Usuario: «Push a Main». origin/main tiene 10 commits nuevos (sol del pie, ilustraciones con contorno, contraste, fotos AVIF) que chocan en styles.css, Hoy.tsx, Landing.tsx. L4: Usuario: «Hace una branch y ahí comparas y mergeas sin conflictos no?»
