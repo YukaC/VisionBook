@@ -78,6 +78,15 @@ describe('datos', () => {
     expect((await call('GET', '/api/images/foto-0001', undefined, a)).headers.get('content-type')).toBe('image/avif');
     expect((await call('GET', '/api/images/foto-0001', undefined, b)).status).toBe(404);
   });
+  it('deja que el navegador guarde las fotos hasta cerrar sesión, y nada más', async () => {
+    const { app, call, register } = setup();
+    const a = await register('a@b.co');
+    await app.request('/api/images/foto-0001', { method: 'PUT', headers: { 'x-visionbook': '1', cookie: a }, body: new Uint8Array([0xff, 0xd8, 0xff, 0]) });
+    expect((await call('GET', '/api/images/foto-0001', undefined, a)).headers.get('cache-control')).toBe('private, max-age=31536000, immutable');
+    expect((await call('GET', '/api/images/foto-0002', undefined, a)).headers.get('cache-control')).toBe('no-store');
+    expect((await call('GET', '/api/state', undefined, a)).headers.get('cache-control')).toBe('no-store');
+    expect((await call('POST', '/api/auth/logout', {}, a)).headers.get('clear-site-data')).toBe('"cache"');
+  });
   it('borra la cuenta y sus datos solo con la contraseña', async () => {
     const { call, register } = setup();
     const a = await register('a@b.co');

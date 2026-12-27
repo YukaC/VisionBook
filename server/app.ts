@@ -63,6 +63,11 @@ export function createApp(db: Db, opts: Options = {}) {
     });
   };
 
+  const endSession = (c: Parameters<typeof setCookie>[0]) => {
+    deleteCookie(c, COOKIE, { path: '/' });
+    c.header('Clear-Site-Data', '"cache"');
+  };
+
   const auth = createMiddleware<Env>(async (c, next) => {
     const token = getCookie(c, COOKIE);
     const [user] = token
@@ -77,7 +82,7 @@ export function createApp(db: Db, opts: Options = {}) {
     // Las escrituras exigen un encabezado propio: otro sitio no puede mandarlo sin permiso de CORS.
     if (c.req.method !== 'GET' && c.req.header('x-visionbook') !== '1') return c.json({ error: 'Pedido inválido.' }, 403);
     await next();
-    c.header('Cache-Control', 'no-store');
+    if (!c.res.headers.has('Cache-Control')) c.header('Cache-Control', 'no-store');
     c.header('X-Content-Type-Options', 'nosniff');
   });
   app.use('/api/*', bodyLimit({ maxSize: 2 * 1024 * 1024, onError: (c) => c.json({ error: 'El archivo es demasiado grande.' }, 413) }));
@@ -121,7 +126,7 @@ export function createApp(db: Db, opts: Options = {}) {
   app.post('/api/auth/logout', async (c) => {
     const token = getCookie(c, COOKIE);
     if (token) await db.query('DELETE FROM sessions WHERE token_hash = $1', [sha(token)]);
-    deleteCookie(c, COOKIE, { path: '/' });
+    endSession(c);
     return c.json({ ok: true });
   });
 
@@ -131,7 +136,7 @@ export function createApp(db: Db, opts: Options = {}) {
     if (!(await checkPassword(text((await readBody(c)).password).slice(0, 200), c.var.user.pass)))
       return c.json({ error: 'La contraseña no coincide.' }, 403);
     await db.query('DELETE FROM users WHERE id = $1', [c.var.user.id]);
-    deleteCookie(c, COOKIE, { path: '/' });
+    endSession(c);
     return c.json({ ok: true });
   });
 
@@ -168,7 +173,8 @@ export function createApp(db: Db, opts: Options = {}) {
   app.get('/api/images/:id', auth, async (c) => {
     const [row] = await db.query<{ mime: string; body: Uint8Array<ArrayBuffer> }>('SELECT mime, body FROM images WHERE user_id = $1 AND id = $2', [c.var.user.id, c.req.param('id')]);
     if (!row) return c.json({ error: 'No encontramos esa foto.' }, 404);
-    return c.body(row.body, 200, { 'Content-Type': row.mime });
+    // Cada foto nueva estrena id, así que el navegador puede guardarla y no volver a pedirla. Se borra al cerrar sesión.
+    return c.body(row.body, 200, { 'Content-Type': row.mime, 'Cache-Control': 'private, max-age=31536000, immutable' });
   });
 
   app.delete('/api/images/:id', auth, async (c) => {
