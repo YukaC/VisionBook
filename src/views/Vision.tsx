@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react';
-import { Download, ImagePlus } from 'lucide-react';
+import { Download, ImagePlus } from '../icons.tsx';
 import { ART } from '../lib/art.ts';
 import { backend } from '../lib/backend.ts';
 import { FORMATS, TONES, renderBoard, shrinkPhoto, type Format } from '../lib/board.ts';
@@ -8,7 +8,6 @@ import { saveFile } from '../lib/save.ts';
 import { swapCells } from '../lib/swap.ts';
 import { useStore } from '../lib/store.tsx';
 import { Art, Board, Dialog, Piece } from '../ui.tsx';
-import { SectionMark } from './parts.tsx';
 
 const nameOf = (b: BoardId) => (b === 'portada' ? 'Portada' : AREAS[b].name);
 
@@ -95,7 +94,7 @@ export function Vision() {
   }
   return (
     <>
-      <header className="view-head"><SectionMark id="vision" /><h1>Tu vision board</h1><p>Tocá una pieza para poner tu foto, una frase o un dibujo.</p></header>
+      <header className="view-head"><h1>Tu vision board</h1><p>Tocá una pieza para poner tu foto, una frase o un dibujo.</p></header>
       <div className="chips" role="group" aria-label="Tablero">{BOARD_IDS.map((b) => <button key={b} aria-pressed={b === board} onClick={() => setBoard(b)}>{nameOf(b)}</button>)}</div>
       <div className="board-tools">
         <div className="segmented" role="group" aria-label="Formato">{(Object.keys(FORMATS) as Format[]).map((f) => <button key={f} aria-pressed={f === format} onClick={() => setFormat(f)}>{FORMATS[f].name}</button>)}</div>

@@ -1,11 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { Leaf, Plus, Trash2 } from 'lucide-react';
+import { Leaf, Plus, Trash2 } from '../icons.tsx';
 import { DAYS, longDate, today, weekOf } from '../lib/dates.ts';
 import { AREAS, AREA_IDS, addHabit, habitProgress, toggleIn, type Area } from '../lib/model.ts';
 import { pop, useExit } from '../lib/presence.tsx';
 import { useStore } from '../lib/store.tsx';
 import { Bar, Dialog, Plant } from '../ui.tsx';
-import { AreaSelect, SectionMark } from './parts.tsx';
+import { AreaSelect } from './parts.tsx';
 
 export function Habitos() {
   const { state, update } = useStore();
@@ -30,7 +30,7 @@ export function Habitos() {
   };
   return (
     <>
-      <header className="view-head row-head"><div><SectionMark id="habitos" /><h1>Mis hábitos</h1><p>Pocos y sostenidos. Con tres alcanza para arrancar.</p></div><button className="btn small" onClick={() => setOpen(true)}><Plus />Nuevo hábito</button></header>
+      <header className="view-head row-head"><div><h1>Mis hábitos</h1><p>Pocos y sostenidos. Con tres alcanza para arrancar.</p></div><button className="btn small" onClick={() => setOpen(true)}><Plus />Nuevo hábito</button></header>
       {state.habits.length === 0 ? (
         <section className="panel blank"><Plant value={0} label="Una maceta con un brote" /><h2>Plantá el primero</h2><p>Cada marca hace crecer la planta de tu semana.</p><button className="btn" onClick={() => setOpen(true)}>Sumar un hábito</button></section>
       ) : (

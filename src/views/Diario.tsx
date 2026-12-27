@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Mail, MailOpen } from 'lucide-react';
+import { Mail, MailOpen } from '../icons.tsx';
 import { capital, longDate, monthName, today } from '../lib/dates.ts';
 import { letterFor } from '../lib/year.ts';
 import { useStore } from '../lib/store.tsx';
-import { SectionMark, WeekStrip } from './parts.tsx';
+import { WeekStrip } from './parts.tsx';
 
 const DAILY = [['thanks', 'Tres cosas que agradezco'], ['best', 'Lo mejor del día'], ['release', 'Lo que quiero soltar']] as const;
 const MONTHLY = [['kept', '¿Qué te hizo bien este mes?'], ['learned', '¿Qué aprendiste, aunque haya costado?'], ['next', '¿Qué te llevás al mes que viene?']] as const;
@@ -17,7 +17,7 @@ export function Diario() {
   const carta = letterFor();
   return (
     <>
-      <header className="view-head"><SectionMark id="diario" /><h1>Mi diario</h1><p>{longDate(date)}</p></header>
+      <header className="view-head"><h1>Mi diario</h1><p>{longDate(date)}</p></header>
       <WeekStrip date={date} onPick={setDate} />
       <div className="cols diary-cols">
         <section className="panel journal">

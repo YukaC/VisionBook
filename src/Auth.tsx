@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff } from './icons.tsx';
 import { ApiError, backend, type User } from './lib/backend.ts';
 import { newState } from './lib/model.ts';
 import { rememberNick } from './lib/store.tsx';

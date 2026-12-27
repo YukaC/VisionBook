@@ -51,4 +51,4 @@ Limitaciones actuales: no hay recuperación de contraseña ni verificación de m
 
 ## Licencias
 
-Código e ilustraciones: [MIT](LICENSE). Tipografías Yeseva One y Figtree: SIL OFL 1.1. Íconos Lucide: ISC. Compresión de fotos: ver [THIRD_PARTY.md](THIRD_PARTY.md).
+Código e ilustraciones: [MIT](LICENSE). Tipografías Young Serif y Atkinson Hyperlegible Next: SIL OFL 1.1. Íconos propios: MIT. Compresión de fotos: ver [THIRD_PARTY.md](THIRD_PARTY.md).

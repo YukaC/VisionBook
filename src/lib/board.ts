@@ -56,7 +56,7 @@ export async function renderBoard(cells: Cell[], format: Format, photoUrl: (id: 
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, W, H);
-  await document.fonts.load('80px "Yeseva One"');
+  await document.fonts.load('80px "Young Serif"');
   const fs = frames(format);
   for (const [i, cell] of cells.entries()) {
     const [x, y, w, h] = [fs[i].x * W, fs[i].y * H, fs[i].w * W, fs[i].h * H].map(Math.round);
@@ -75,7 +75,7 @@ export async function renderBoard(cells: Cell[], format: Format, photoUrl: (id: 
       let lines: string[];
       do {
         px *= 0.93;
-        ctx.font = `${px}px "Yeseva One"`;
+        ctx.font = `${px}px "Young Serif"`;
         lines = wrap(ctx, cell.text, w * 0.84);
       } while (px > 12 && (lines.length * px * 1.15 > h * 0.8 || lines.some((l) => ctx.measureText(l).width > w * 0.84)));
       lines.forEach((l, n) => ctx.fillText(l, x + w / 2, y + h / 2 + (n - (lines.length - 1) / 2) * px * 1.15));

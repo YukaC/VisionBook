@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus } from './icons.tsx';
 import { MONTHS, capital, today } from './lib/dates.ts';
 import { addGoal, addHabit, addTask, type Area } from './lib/model.ts';
 import { useStore } from './lib/store.tsx';

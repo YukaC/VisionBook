@@ -1,4 +1,4 @@
-import { BookHeart, CalendarDays, Images, Leaf, Palette, Target, type LucideIcon } from 'lucide-react';
+import { BookHeart, CalendarDays, Images, Leaf, Palette, Target, type Icon } from './icons.tsx';
 import type { ViewId } from './lib/nav.ts';
 
 /** Cinta que corre bajo la portada. */
@@ -22,7 +22,7 @@ export const TOUR: readonly (readonly [ViewId, string])[] = [
 ];
 
 /** Todo lo que trae la app, en una línea cada cosa. */
-export const FEATURES: readonly (readonly [LucideIcon, string, string])[] = [
+export const FEATURES: readonly (readonly [Icon, string, string])[] = [
   [Images, 'Vision board con tus fotos', 'Seis tableros para armar y descargar en compu, celu o A4.'],
   [Target, 'Metas por pasos', 'Cada meta se parte en pasos y ves cuánto avanzaste.'],
   [CalendarDays, 'Tu día y tu semana', 'Tareas con horario, foco y rutinas que vuelven solas.'],
@@ -31,11 +31,3 @@ export const FEATURES: readonly (readonly [LucideIcon, string, string])[] = [
   [Palette, 'Tus colores', 'Rosa, salvia o noche, con tu nombre y tu frase del año.'],
 ];
 
-/** Preguntas frecuentes. */
-export const FAQ: readonly (readonly [string, string])[] = [
-  ['¿Cuánto cuesta?', 'Nada. Es un proyecto open source con licencia MIT: no hay planes pagos ni te pedimos una tarjeta.'],
-  ['¿Por qué necesito una cuenta?', 'Para que tu plan sea solo tuyo y lo puedas seguir desde cualquier dispositivo. Con nombre, mail y contraseña alcanza.'],
-  ['¿Tengo que instalar algo?', 'No, se abre en el navegador. Si querés tenerlo a mano, usá la opción «Agregar a pantalla de inicio» de tu celular.'],
-  ['¿Quién puede leer lo que escribo?', 'En la app, solo vos: todo está detrás de tu cuenta. Quien administra el servidor podría acceder a la base de datos. Si preferís, instalá tu propia copia.'],
-  ['¿Puedo usar el código?', 'Sí. Tiene licencia MIT: podés leerlo, cambiarlo y publicarlo en tu propio servidor.'],
-];

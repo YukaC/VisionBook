@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Code, Plus } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Code } from './icons.tsx';
 import { today } from './lib/dates.ts';
 import { targetYear } from './lib/year.ts';
 import type { User } from './lib/backend.ts';
@@ -7,11 +7,11 @@ import { sampleState } from './lib/model.ts';
 import { PreviewProvider } from './lib/store.tsx';
 import { Shell, type ViewId } from './Shell.tsx';
 import { Board, Logo, Plant } from './ui.tsx';
-import { FAQ, FEATURES, MARQUEE, NOTES, TOUR } from './copy.ts';
+import { FEATURES, MARQUEE, NOTES, TOUR } from './copy.ts';
 
 const REPO = 'https://github.com/YukaC/VisionBoard';
 /** Elements revealed on scroll; CSS scroll timelines drive them, this list only feeds the IntersectionObserver fallback. */
-const REVEAL = '.can h2, .notes li, .tour-head, .rail, .can article, .features li, .split > h2, .folds details, .last .wrap > *';
+const REVEAL = '.can h2, .notes li, .tour-head, .rail, .can article, .features li';
 
 /** Splits a headline into masked words that rise one after another. */
 const Words = ({ text, from = 0 }: { text: string; from?: number }) => (
@@ -51,10 +51,6 @@ function Tour({ year }: { year: number }) {
     </section>
   );
 }
-
-const Fold = ({ title, children }: { title: string; children: ReactNode }) => (
-  <details><summary><span>{title}</span><Plus className="plus" /></summary><p>{children}</p></details>
-);
 
 /* Sol del pie: 32 rayos que alternan rectos y flamígeros, con el nombre en la parte del disco que asoma. */
 const SUN_RAYS = Array.from({ length: 32 }, (_, i) => i * 11.25);
@@ -168,7 +164,7 @@ function Dusk() {
           <Grass id="cerca" w={74} d="M0 34V30Q4 22 3 15 9 22 9 31 13 22 20 18 16 26 17 32 21 19 29 13 25 24 26 32 31 25 38 23 34 28 35 32 38 21 36 14 43 22 43 31 48 23 56 20 51 27 52 32 56 22 63 16 60 25 61 32 66 27 74 30V34z" />
         </div>
         <p className="dusk-bye">Un paso a la vez, a tu ritmo.</p>
-        <p>Proyecto open source con licencia MIT.</p>
+        <p>Licencia MIT: podés leer el código, cambiarlo y publicarlo en tu propio servidor.</p>
         <a href={REPO}><Code />Ver el código</a>
       </div>
     </footer>
@@ -209,10 +205,10 @@ export function Landing({ user }: { user: User | null }) {
         <main>
           <section className="hero wrap">
             <div className="hero-copy">
-              <h1><Words text={`Plantá tu ${year}`} /> <em>y miralo <span className="hl">crecer</span></em></h1>
+              <h1><Words text={`Plantá tu ${year}`} /> <em>y miralo crecer</em></h1>
               <p>Tu vision board, tus metas y tus hábitos en un mismo lugar, siempre a mano en el celular.</p>
               <div className="hero-cta" ref={cta}><a className="btn big" href={enter}>{label}</a><button className="link" onClick={see}>Ver qué incluye</button></div>
-              <p className="fine">Gratis, sin anuncios y de código abierto</p>
+              <p className="fine">Gratis, sin anuncios ni tarjeta. Para crear la cuenta alcanza con nombre, mail y contraseña.</p>
             </div>
             <div className="hero-art" aria-hidden="true">
               <div className="hero-board"><Board cells={sample.boards.portada} format="compu" /></div>
@@ -225,35 +221,25 @@ export function Landing({ user }: { user: User | null }) {
           <Tour year={year} />
 
           <section className="wrap can" id="incluye">
-            <h2>Lo que vas a tener en marzo</h2>
-            <ul className="notes">{NOTES.map((n) => <li key={n}>{n}</li>)}</ul>
+            <div className="can-top">
+              <h2>Lo que vas a tener en marzo</h2>
+              <ul className="notes">{NOTES.map((n) => <li key={n}>{n}</li>)}</ul>
+            </div>
             <div className="can-grid">
               <article><div className="vig vig-phone" aria-hidden="true"><Board cells={sample.boards.disfrute} format="celu" /></div><div><h3>Lo que querés, en tu pantalla</h3><p>Descargá tu tablero y usalo de fondo. Lo ves cada vez que agarrás el celular.</p></div></article>
               <article><div className="vig vig-step" aria-hidden="true"><span>Hacer un parcial viejo</span><b>Pasar a hoy</b></div><div><h3>Un próximo paso claro</h3><p>Cada meta se divide en pasos chicos y los mandás a tu día con un toque.</p></div></article>
               <article><div className="vig vig-plant" aria-hidden="true">{[0.1, 0.55, 1].map((v) => <Plant key={v} value={v} label="" />)}</div><div><h3>Una semana que se nota</h3><p>Cada hábito que marcás hace crecer tu planta. Si cumplís la semana, florece.</p></div></article>
-              <article><div className="vig vig-diary" aria-hidden="true"><small>Lo mejor del día</small><span>Terminé el resumen antes de lo que pensaba.</span></div><div><h3>Un rato para bajar la pelota</h3><p>Escribís cómo te fue, qué agradecés y qué querés soltar.</p></div></article>
+              <article><div className="vig vig-diary" aria-hidden="true"><small>Lo mejor del día</small><span>Terminé el resumen antes de lo que pensaba.</span></div><div><h3>Un rato para bajar la pelota</h3><p>Escribís cómo te fue, qué agradecés y qué querés soltar. Solo vos lo leés: todo queda detrás de tu cuenta, aunque quien administra el servidor podría acceder a la base. Si preferís, instalá tu propia copia.</p></div></article>
             </div>
             <div className="features">
               <h3 className="features-title">Todo lo que incluye</h3>
               <ul className="features-grid">
                 {FEATURES.map(([Icon, title, desc]) => <li key={title}><Icon /><h3>{title}</h3><p>{desc}</p></li>)}
               </ul>
+              <p className="install">No hay nada que instalar: se abre en el navegador. Con «Agregar a pantalla de inicio» queda en tu celular como una app.</p>
             </div>
           </section>
 
-          <section className="band faq"><div className="wrap split"><h2>Preguntas frecuentes</h2><div className="folds">{FAQ.map(([q, a]) => <Fold key={q} title={q}>{a}</Fold>)}</div></div></section>
-
-          <section className="last closing">
-            <div className="wrap close-grid">
-              <div className="close-art" aria-hidden="true"><Plant value={1} label="" /></div>
-              <div className="close-copy">
-                <h2>Que este año no quede en una lista</h2>
-                <p>Tu cuenta es gratis: la creás en un minuto y empezás con los tableros ya armados para cambiarles lo que quieras.</p>
-                <ul className="close-checks">{['Seis tableros para descargar', 'Metas, día, semana y hábitos', 'Diario, cierre de mes y carta', 'Se abre en el celular y en la compu'].map((x) => <li key={x}><Check />{x}</li>)}</ul>
-                <a className="btn big light" href={enter}>{label}<ArrowRight /></a>
-              </div>
-            </div>
-          </section>
         </main>
         <Dusk />
         <div className="sticky" data-on={sticky ? '' : undefined} inert={!sticky}><span>Gratis y de código abierto</span><a className="btn small" href={enter}>{label}</a></div>

@@ -1,5 +1,5 @@
-import { useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { ArrowRight, BookHeart, Check, ChevronLeft, ChevronRight, Images, Leaf, Settings, Sun, Target, Trash2 } from 'lucide-react';
+import { useRef, useState, type FormEvent } from 'react';
+import { ArrowRight, BookHeart, Check, ChevronLeft, ChevronRight, Images, Leaf, Settings, Sun, Target, Trash2 } from '../icons.tsx';
 import { AREAS, AREA_IDS, addTask, toggleIn, toggleTask, type Area, type Routine, type Task } from '../lib/model.ts';
 import { DAYS, addDays, dayNumber, longDate, today, weekOf } from '../lib/dates.ts';
 import { useExit } from '../lib/presence.tsx';
@@ -16,18 +16,6 @@ export const SECTION_META = {
   ajustes: { name: 'Ajustes', icon: Settings },
 } as const;
 export type SectionId = keyof typeof SECTION_META;
-
-/** Distintivo + nombre de la sección arriba de cada `.view-head`, para saber siempre dónde estás. */
-export function SectionMark({ id, extra }: { id: SectionId; extra?: ReactNode }) {
-  const { name, icon: Icon } = SECTION_META[id];
-  return (
-    <p className="eyebrow">
-      <span className="sec-badge" aria-hidden="true"><Icon /></span>
-      <span>{name}</span>
-      {extra && <><span className="eyebrow-sep" aria-hidden="true">·</span>{extra}</>}
-    </p>
-  );
-}
 
 /** Chip de ícono para los títulos de panel (un solo acento, consistente). */
 export const PanelChip = ({ icon: Icon }: { icon: typeof Sun }) => (
