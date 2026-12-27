@@ -729,7 +729,6 @@ button.piece[data-target]::after { box-shadow: inset 0 0 0 4px var(--sobre), ins
   display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px;
   margin-right: .45rem; vertical-align: -.3rem; border-radius: 6px;
   border: 1.5px solid var(--trazo); background: var(--fram); color: var(--sobre);
- 
 }
 .chip svg.ico { width: 15px; height: 15px; stroke-width: 2.2; }
 .quick-row h2 .chip { width: 22px; height: 22px; margin-right: .35rem; vertical-align: -.2rem; }
