@@ -519,7 +519,6 @@ dialog::backdrop { background: color-mix(in srgb, var(--tinta) 45%, transparent)
 .top { border-bottom: 1.5px dashed var(--trazo-soft); }
 .band { border-block: 1.5px solid var(--trazo); background-color: var(--banda); }
 .screen { box-shadow: 0 0 0 2px var(--trazo); border-radius: 18px; }
-.screen .panel, .screen .btn { }
 .hero-board .board { border: 1.5px solid var(--trazo); }
 .notes li { border: 1.5px solid #3d1b2d; }
 .vig { border: 1.5px solid var(--trazo); box-shadow: var(--pop); }
