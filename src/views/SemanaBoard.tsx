@@ -1,10 +1,10 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Trash2 } from '../icons.tsx';
 import { DAYS, addDays, dayNumber, monthName, today, weekOf } from '../lib/dates.ts';
 import { routinesOn, tasksOn, toggleIn, uid } from '../lib/model.ts';
 import { useExit } from '../lib/presence.tsx';
 import { useStore } from '../lib/store.tsx';
-import { RoutineRow, SectionMark, TaskRow } from './parts.tsx';
+import { RoutineRow, TaskRow } from './parts.tsx';
 
 /** Tablero semanal controlado: el pager es el único control de semana y el encabezado de cada día vuelve a Día. */
 export function WeekBoard({ date, onDate, onPickDay }: { date: string; onDate: (d: string) => void; onPickDay: (d: string) => void }) {
@@ -24,7 +24,7 @@ export function WeekBoard({ date, onDate, onPickDay }: { date: string; onDate: (
   };
   return (
     <>
-      <header className="view-head row-head week-head"><div><SectionMark id="hoy" /><h2>Tu semana</h2><p>{range}</p></div>
+      <header className="view-head row-head week-head"><div><h2>Tu semana</h2><p>{range}</p></div>
         <div className="pager"><button className="icon-btn" aria-label="Semana anterior" onClick={() => onDate(addDays(date, -7))}><ChevronLeft /></button><button className="btn ghost small" onClick={() => onDate(today())}>Esta semana</button><button className="icon-btn" aria-label="Semana siguiente" onClick={() => onDate(addDays(date, 7))}><ChevronRight /></button></div>
       </header>
       <ol className="week">

@@ -8,13 +8,13 @@ export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 export const EXIT_DURATION = 0.18;
 
 /** Resorte del pop de controles (ánimo, agua, hoja de hábito). */
-export const POP = { type: 'spring' as const, bounce: 0.35, duration: 0.4 };
+export const POP = { type: 'spring' as const, bounce: 0, duration: 0.4 };
 
 /** Resorte crítico de la pastilla de navegación. */
 export const PILL = { type: 'spring' as const, bounce: 0, duration: 0.35 };
 
 /** Resorte de entrada del dock inferior: sube desde abajo una sola vez por sesión. */
-export const DOCK = { type: 'spring' as const, bounce: 0.25, duration: 0.5, delay: 0.12 };
+export const DOCK = { type: 'spring' as const, bounce: 0, duration: 0.5, delay: 0.12 };
 
 export type ExitTiming = { animate: boolean; duration: number; ease: readonly [number, number, number, number] };
 

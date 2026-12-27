@@ -19,9 +19,9 @@ describe('exitTiming: salida de filas y toast', () => {
 });
 
 describe('popOptions: pop de resorte al elegir ánimo, agua u hoja', () => {
-  it('resorte con rebote .35 y duración .4', () => {
-    expect(POP).toEqual({ type: 'spring', bounce: 0.35, duration: 0.4 });
-    expect(popOptions(false)).toEqual({ type: 'spring', bounce: 0.35, duration: 0.4 });
+  it('resorte con sin rebote y duración .4', () => {
+    expect(POP).toEqual({ type: 'spring', bounce: 0, duration: 0.4 });
+    expect(popOptions(false)).toEqual({ type: 'spring', bounce: 0, duration: 0.4 });
   });
 
   it('con movimiento reducido no hay pop', () => {
@@ -40,9 +40,9 @@ describe('pillOptions: pastilla deslizante de navegación', () => {
 });
 
 describe('dockOptions: entrada del dock inferior', () => {
-  it('resorte con rebote .25, 500 ms y 120 ms de retardo', () => {
-    expect(DOCK).toEqual({ type: 'spring', bounce: 0.25, duration: 0.5, delay: 0.12 });
-    expect(dockOptions(false)).toEqual({ type: 'spring', bounce: 0.25, duration: 0.5, delay: 0.12 });
+  it('resorte con sin rebote, 500 ms y 120 ms de retardo', () => {
+    expect(DOCK).toEqual({ type: 'spring', bounce: 0, duration: 0.5, delay: 0.12 });
+    expect(dockOptions(false)).toEqual({ type: 'spring', bounce: 0, duration: 0.5, delay: 0.12 });
   });
 
   it('con movimiento reducido no hay resorte (fundido simple)', () => {

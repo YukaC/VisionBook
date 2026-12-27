@@ -1,11 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { Check, Plus, Sun, Trash2 } from 'lucide-react';
+import { Check, Plus, Sun, Trash2 } from '../icons.tsx';
 import { MONTHS, capital, today } from '../lib/dates.ts';
 import { addGoal, goalProgress, sendStep, toggleStep, uid, type Area, type Goal } from '../lib/model.ts';
 import { useExit } from '../lib/presence.tsx';
 import { useStore } from '../lib/store.tsx';
 import { AreaTag, Bar, Dialog } from '../ui.tsx';
-import { AreaSelect, SectionMark } from './parts.tsx';
+import { AreaSelect } from './parts.tsx';
 
 function StepRow({ goal, step }: { goal: Goal; step: Goal['steps'][number] }) {
   const { state, update, say } = useStore();
@@ -64,7 +64,7 @@ export function Metas() {
   };
   return (
     <>
-      <header className="view-head row-head"><div><SectionMark id="metas" /><h1>Mis metas</h1><p>Partí cada una en pasos que entren en un día.</p></div><button className="btn small" onClick={() => setOpen(true)}><Plus />Nueva meta</button></header>
+      <header className="view-head row-head"><div><h1>Mis metas</h1><p>Partí cada una en pasos que entren en un día.</p></div><button className="btn small" onClick={() => setOpen(true)}><Plus />Nueva meta</button></header>
       {state.goals.length ? <div className="goals">{state.goals.map((g) => <GoalCard key={g.id} goal={g} />)}</div> : <section className="panel blank"><h2>¿Qué te gustaría contar en diciembre?</h2><p>Empezá por una sola meta. Después la partimos en pasos.</p><button className="btn" onClick={() => setOpen(true)}>Escribir mi primera meta</button></section>}
       {open && (
         <Dialog title="Nueva meta" onClose={() => setOpen(false)}>

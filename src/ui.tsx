@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { animate } from 'motion';
-import { X } from 'lucide-react';
+import { X } from './icons.tsx';
 import { ART, artUrl } from './lib/art.ts';
 import { rubberband, shouldDismiss } from './lib/gesture.ts';
 import { backend } from './lib/backend.ts';

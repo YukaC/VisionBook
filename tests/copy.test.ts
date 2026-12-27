@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FAQ, FEATURES, MARQUEE, NOTES, TOUR } from '../src/copy.ts';
+import { FEATURES, MARQUEE, NOTES, TOUR } from '../src/copy.ts';
 import { VIEW_IDS } from '../src/lib/nav.ts';
 
 describe('copy de la portada', () => {
@@ -7,7 +7,6 @@ describe('copy de la portada', () => {
     const strings = [
       ...MARQUEE,
       ...NOTES,
-      ...FAQ.flat(),
       ...FEATURES.flatMap(([, title, desc]) => [title, desc]),
       ...TOUR.map(([, name]) => name),
     ];
@@ -22,12 +21,6 @@ describe('copy de la portada', () => {
   it('tiene 4 notas positivas y 6 features', () => {
     expect(NOTES).toHaveLength(4);
     expect(FEATURES).toHaveLength(6);
-  });
-
-  it('no repite preguntas en el FAQ', () => {
-    const questions = FAQ.map(([q]) => q);
-    expect(questions.length).toBeGreaterThan(0);
-    expect(new Set(questions).size).toBe(questions.length);
   });
 
   it('el tour usa las 5 vistas válidas sin repetir', () => {

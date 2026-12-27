@@ -1,11 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { Download, LogOut } from 'lucide-react';
+import { Download, LogOut } from '../icons.tsx';
 import { backend } from '../lib/backend.ts';
 import { displayName, type Theme } from '../lib/model.ts';
 import { saveFile } from '../lib/save.ts';
 import { useStore } from '../lib/store.tsx';
 import { Dialog } from '../ui.tsx';
-import { SectionMark } from './parts.tsx';
 
 const THEMES: [Theme, string][] = [['rosa', 'Rosa mosqueta'], ['salvia', 'Salvia'], ['noche', 'Noche de ciruela']];
 
@@ -36,7 +35,7 @@ export function Ajustes({ onLeave }: { onLeave: () => void }) {
   };
   return (
     <>
-      <header className="view-head"><SectionMark id="ajustes" /><h1>Ajustes</h1><p>{user.email}</p></header>
+      <header className="view-head"><h1>Ajustes</h1><p>{user.email}</p></header>
       <div className="stack narrow">
         <section className="panel stack">
           <h2>Sobre vos</h2>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Droplet, Leaf, ListChecks, Minus, Pause, Play, Plus, RotateCcw, Smile, Sprout, Target, Timer } from 'lucide-react';
+import { ArrowRight, Check, Droplet, Leaf, ListChecks, Minus, Pause, Play, Plus, RotateCcw, Smile, Sprout, Target, Timer } from '../icons.tsx';
 import { longDate, today } from '../lib/dates.ts';
 import { displayName, goalProgress, habitProgress, routinesOn, tasksOn } from '../lib/model.ts';
 import type { HoyMode } from '../lib/nav.ts';
@@ -7,7 +7,7 @@ import { POMODORO_MODES, durationOf, formatClock, nextMode, type PomodoroMode } 
 import { pop } from '../lib/presence.tsx';
 import { useStore } from '../lib/store.tsx';
 import { AreaTag, Bar, Board, Plant } from '../ui.tsx';
-import { AddTask, PanelChip, RoutineRow, SectionMark, TaskRow, WeekStrip } from './parts.tsx';
+import { AddTask, PanelChip, RoutineRow, TaskRow, WeekStrip } from './parts.tsx';
 import { WeekBoard } from './SemanaBoard.tsx';
 
 // Vive fuera del componente para que el pomodoro siga aunque cambies de sección.
@@ -120,8 +120,8 @@ export function Hoy({ mode = 'dia' }: { mode?: HoyMode }) {
       <div className="hoy-top">
         <header className="view-head row-head">
           <div>
-            <SectionMark id="hoy" extra={<span className="eyebrow-date">{longDate(date)}</span>} />
-            <h1>{hi}, <em className="hl">{displayName(profile)}</em></h1>
+            <h1>{hi}, {displayName(profile)}</h1>
+            <p className="soft">{longDate(date)}</p>
             {(profile.word || profile.phrase) && <p className="phrase">{profile.word && <b>{profile.word}</b>}{profile.phrase}</p>}
           </div>
           {date !== now && <button className="btn ghost small" onClick={() => setDate(now)}>Volver a hoy</button>}
